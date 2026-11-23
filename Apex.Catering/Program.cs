@@ -16,7 +16,7 @@ if (app.Environment.IsDevelopment())
     
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "Caterting.Api v1");
+        options.SwaggerEndpoint("/openapi/v1.json", "Catering.Api v1");
     });
 }
 
