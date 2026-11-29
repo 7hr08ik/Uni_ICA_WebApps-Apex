@@ -48,14 +48,6 @@ namespace Apex.Catering.Data
                 .WithMany(fi => fi.MenuFoodItems)
                 .HasForeignKey(mfi => mfi.FoodItemId);
 
-            // Insert Seed/Test Data into FoodItem table
-            // TDOD: Remove this once tests are made
-            builder.Entity<FoodItem>().HasData(
-                new FoodItem { FoodItemId = 1, Description = "Chicken Curry", UnitPrice = 5.99f },
-                new FoodItem { FoodItemId = 2, Description = "Beef Stew", UnitPrice = 6.99f },
-                new FoodItem { FoodItemId = 3, Description = "Vegetable Stir Fry", UnitPrice = 4.99f }
-            );
         }
-
     }
 }
