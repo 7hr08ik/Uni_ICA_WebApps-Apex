@@ -11,13 +11,16 @@ builder.Services.AddOpenApi();      // Register OpenAPI/Swagger services
 // Register the MenuDbContext.
 builder.Services.AddDbContext<MenuDbContext>();
 
+// Add the DbInitializer as a scoped service
+builder.Services.AddScoped<DbTestDataInitializer>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    
+    AddTestData(app); // Call the helper function to seed test data
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "Catering.Api v1");
@@ -29,4 +32,14 @@ app.UseAuthorization();
 app.MapControllers();
 app.Run();
 
-
+// Helper function to run the seeding of test data
+void AddTestData(IHost app)
+{
+    // Create a scope to get the DbTestDataInitializer service
+    using (var scope = app.Services.CreateScope())
+    {
+        var services = scope.ServiceProvider;
+        var initializer = services.GetRequiredService<DbTestDataInitializer>();
+        initializer.Initialize();
+    }
+}
