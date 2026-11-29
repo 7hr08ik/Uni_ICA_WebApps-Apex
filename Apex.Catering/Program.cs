@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Apex.Catering.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,6 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();  // Register controllers with the framework
 builder.Services.AddOpenApi();      // Register OpenAPI/Swagger services
+
+// Register the MenuDbContext.
+builder.Services.AddDbContext<MenuDbContext>();
 
 var app = builder.Build();
 
