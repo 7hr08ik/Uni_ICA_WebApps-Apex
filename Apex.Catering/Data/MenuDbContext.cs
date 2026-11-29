@@ -16,7 +16,7 @@ namespace Apex.Catering.Data
         public MenuDbContext()
         {
             // Get the path to the database file
-            var folder = Environment.SpecialFolder.LocalApplicationData;
+            var folder = Environment.SpecialFolder.LocalApplicationData; // TODO: Fix this. Should be in mydocuments
             var path = Environment.GetFolderPath(folder);
             DbPath = System.IO.Path.Join(path, "menu.db");
         }
