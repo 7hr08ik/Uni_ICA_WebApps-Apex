@@ -16,9 +16,9 @@ namespace Apex.Catering.Data
         public MenuDbContext()
         {
             // Get the path to the database file
-            var folder = Environment.SpecialFolder.LocalApplicationData; // TODO: Fix this. Should be in mydocuments
+            var folder = Environment.SpecialFolder.MyDocuments;
             var path = Environment.GetFolderPath(folder);
-            DbPath = System.IO.Path.Join(path, "menu.db");
+            DbPath = System.IO.Path.Join(path, "[E4491341-Rob-Hickling]ICA-WebApps.db");
         }
 
         // OnConfiguring method to specify the SQLite DB engine and the database path
