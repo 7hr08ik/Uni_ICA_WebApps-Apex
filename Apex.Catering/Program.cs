@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("MenuDbContext") ?? throw new InvalidOperationException("Connection string 'MenuDbContext' not found.");
 
 // Add services to the container.
 

@@ -77,7 +77,11 @@
                 new FoodBooking { FoodBookingId = 00000001, ClientReferenceId = 00000001, NumberOfGuests = 2, MenuId = 00000001 },
                 new FoodBooking { FoodBookingId = 00000002, ClientReferenceId = 00000002, NumberOfGuests = 3, MenuId = 00000002 },
                 new FoodBooking { FoodBookingId = 00000003, ClientReferenceId = 00000003, NumberOfGuests = 4, MenuId = 00000003 },
-                new FoodBooking { FoodBookingId = 00000004, ClientReferenceId = 00000004, NumberOfGuests = 5, MenuId = 00000004 }
+                new FoodBooking { FoodBookingId = 00000004, ClientReferenceId = 00000004, NumberOfGuests = 5, MenuId = 00000004 },
+                new FoodBooking { FoodBookingId = 00000005, ClientReferenceId = 00000005, NumberOfGuests = 6, MenuId = 00000005 },
+                new FoodBooking { FoodBookingId = 00000006, ClientReferenceId = 00000006, NumberOfGuests = 7, MenuId = 00000006 },
+                new FoodBooking { FoodBookingId = 00000007, ClientReferenceId = 00000007, NumberOfGuests = 8, MenuId = 00000007 },
+                new FoodBooking { FoodBookingId = 00000008, ClientReferenceId = 00000008, NumberOfGuests = 9, MenuId = 00000008 },
             };
             _context.FoodBookings.AddRange(foodBookings);
             _context.SaveChanges();
