@@ -4,17 +4,17 @@ namespace Apex.Catering.Data
 {
     public class MenuFoodItem
     {
-        // MenuId int
+        // MenuId = int
         public int MenuId { get; set; }
 
-        // FoodItemId int
+        // FoodItemId = int
         public int FoodItemId { get; set; }
 
         // Add relationship to Menu
-        public Menu Menu { get; set; } = null!;
+        public Menu? Menu { get; set; }
 
         // Add relationship to FoodItem
-        public FoodItem FoodItem { get; set; } = null!;
+        public FoodItem? FoodItem { get; set; }
 
     }
 }

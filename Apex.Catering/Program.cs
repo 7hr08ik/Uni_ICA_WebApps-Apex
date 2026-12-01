@@ -5,7 +5,6 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("MenuDbContext") ?? throw new InvalidOperationException("Connection string 'MenuDbContext' not found.");
 
 // Add services to the container.
-
 builder.Services.AddControllers();  // Register controllers with the framework
 
 // Fix broken OpenApi registration due to version mismatch with Microsoft.OpenApi
@@ -21,6 +20,7 @@ builder.Services.AddDbContext<MenuDbContext>();
 // Add the DbInitializer as a scoped service
 builder.Services.AddScoped<DbTestDataInitializer>();
 
+// This variable MUST stay here. Needs to be AFTER builder services
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -30,7 +30,7 @@ if (app.Environment.IsDevelopment())
     AddTestData(app); // Call the helper function to seed test data
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "Catering.Api v1");
+        options.SwaggerEndpoint("/openapi/v1.json", "Catering.Api v1"); // <== Fixed typo. Catering instead of Caterting
     });
 }
 

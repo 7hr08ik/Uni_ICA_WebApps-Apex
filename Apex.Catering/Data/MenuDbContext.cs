@@ -1,14 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
+// In here we setup that details for the database, and the relationships between the tables
+// The database is created in the user's Documents folder, and is called [E4491341-Rob-Hickling]ICA-WebApps.db
 namespace Apex.Catering.Data
 {
     public class MenuDbContext : DbContext
     {
         // Use DbSet to create a table for each of the classes in the Data folder
-        public DbSet<FoodItem> FoodItems { get; set; } = null!;
-        public DbSet<Menu> Menus { get; set; } = null!;
-        public DbSet<MenuFoodItem> MenuFoodItems { get; set; } = null!;
-        public DbSet<FoodBooking> FoodBookings { get; set; } = null!;
+        public DbSet<FoodItem> FoodItems { get; set; }
+        public DbSet<Menu> Menus { get; set; }
+        public DbSet<MenuFoodItem> MenuFoodItems { get; set; }
+        public DbSet<FoodBooking> FoodBookings { get; set; }
 
         private string DbPath { get; set; } = string.Empty;
 
@@ -21,7 +23,7 @@ namespace Apex.Catering.Data
             DbPath = System.IO.Path.Join(path, "[E4491341-Rob-Hickling]ICA-WebApps.db");
         }
 
-        // OnConfiguring method to specify the SQLite DB engine and the database path
+        // OnConfiguring method to specify the SQLite DB
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             base.OnConfiguring(optionsBuilder);
