@@ -1,65 +1,51 @@
-using Apex.Catering.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Apex.Catering.Data;
 
-// This file was generated using Copilot.
-// For some unknown reason scaffolding the controller for the MenuFoodItem model fails, so `Add with copilot` used
-// This is what it generated, i added comments.
+// Add :int as workaround for issue with read write
 
 [Route("api/[controller]")]
 [ApiController]
 public class MenuFoodItemsController : ControllerBase
 {
-    // Dependency injection of the MenuDbContext
     private readonly MenuDbContext _context;
-
     public MenuFoodItemsController(MenuDbContext context)
     {
         _context = context;
     }
 
-    // GET: api/FoodItem
+    // GET: api/MenuFoodItem
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<MenuFoodItem>>> GetMenuFoodItems()
+    public async Task<ActionResult<IEnumerable<MenuFoodItem>>> GetMenuFoodItem()
     {
-        return await _context.MenuFoodItems
-            .Include(menuFoodItem => menuFoodItem.Menu)
-            .Include(menuFoodItem => menuFoodItem.FoodItem)
-            .ToListAsync();
+        return await _context.MenuFoodItems.ToListAsync();
     }
 
-    // GET: api/FoodItem/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
-    [HttpGet("{menuId:int}/{foodItemId:int}")]
-    public async Task<ActionResult<MenuFoodItem>> GetMenuFoodItem(int menuId, int foodItemId)
+    // GET: api/MenuFoodItem/5
+    [HttpGet("{menuid:int}")]
+    public async Task<ActionResult<MenuFoodItem>> GetMenuFoodItem(int menuid)
     {
-        var menuFoodItem = await _context.MenuFoodItems
-            .Include(item => item.Menu)
-            .Include(item => item.FoodItem)
-            .SingleOrDefaultAsync(item => item.MenuId == menuId && item.FoodItemId == foodItemId);
+        var menufooditem = await _context.MenuFoodItems.FindAsync(menuid);
 
-        if (menuFoodItem == null)
+        if (menufooditem == null)
         {
             return NotFound();
         }
 
-        return menuFoodItem;
+        return menufooditem;
     }
 
-    // PUT: api/FoodItem/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
-    [HttpPut("{menuId:int}/{foodItemId:int}")]
-    public async Task<IActionResult> PutMenuFoodItem(
-        int menuId,
-        int foodItemId,
-        MenuFoodItem menuFoodItem)
+    // PUT: api/MenuFoodItem/5
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPut("{menuid:int}")]
+    public async Task<IActionResult> PutMenuFoodItem(int? menuid, MenuFoodItem menufooditem)
     {
-        if (menuId != menuFoodItem.MenuId || foodItemId != menuFoodItem.FoodItemId)
+        if (menuid != menufooditem.MenuId)
         {
             return BadRequest();
         }
 
-        _context.Entry(menuFoodItem).State = EntityState.Modified;
+        _context.Entry(menufooditem).State = EntityState.Modified;
 
         try
         {
@@ -67,64 +53,48 @@ public class MenuFoodItemsController : ControllerBase
         }
         catch (DbUpdateConcurrencyException)
         {
-            if (!await MenuFoodItemExistsAsync(menuId, foodItemId))
+            if (!MenuFoodItemExists(menuid))
             {
                 return NotFound();
             }
-
-            throw;
+            else
+            {
+                throw;
+            }
         }
 
         return NoContent();
     }
 
-    // POST: api/FoodItem
+    // POST: api/MenuFoodItem
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<MenuFoodItem>> PostMenuFoodItem(MenuFoodItem menuFoodItem)
+    public async Task<ActionResult<MenuFoodItem>> PostMenuFoodItem(MenuFoodItem menufooditem)
     {
-        _context.MenuFoodItems.Add(menuFoodItem);
+        _context.MenuFoodItems.Add(menufooditem);
+        await _context.SaveChangesAsync();
 
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateException)
-        {
-            if (await MenuFoodItemExistsAsync(menuFoodItem.MenuId, menuFoodItem.FoodItemId))
-            {
-                return Conflict();
-            }
-
-            throw;
-        }
-
-        return CreatedAtAction(
-            nameof(GetMenuFoodItem),
-            new { menuId = menuFoodItem.MenuId, foodItemId = menuFoodItem.FoodItemId },
-            menuFoodItem);
+        return CreatedAtAction("GetMenuFoodItem", new { menuid = menufooditem.MenuId }, menufooditem);
     }
 
-    // DELETE: api/FoodItem/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
-    [HttpDelete("{menuId:int}/{foodItemId:int}")]
-    public async Task<IActionResult> DeleteMenuFoodItem(int menuId, int foodItemId)
+    // DELETE: api/MenuFoodItem/5
+    [HttpDelete("{menuid:int}")]
+    public async Task<IActionResult> DeleteMenuFoodItem(int? menuid)
     {
-        var menuFoodItem = await _context.MenuFoodItems.FindAsync(menuId, foodItemId);
-
-        if (menuFoodItem == null)
+        var menufooditem = await _context.MenuFoodItems.FindAsync(menuid);
+        if (menufooditem == null)
         {
             return NotFound();
         }
 
-        _context.MenuFoodItems.Remove(menuFoodItem);
+        _context.MenuFoodItems.Remove(menufooditem);
         await _context.SaveChangesAsync();
 
         return NoContent();
     }
 
-    private Task<bool> MenuFoodItemExistsAsync(int menuId, int foodItemId)
+    private bool MenuFoodItemExists(int? menuid)
     {
-        return _context.MenuFoodItems.AnyAsync(item =>
-            item.MenuId == menuId && item.FoodItemId == foodItemId);
+        return _context.MenuFoodItems.Any(e => e.MenuId == menuid);
     }
 }

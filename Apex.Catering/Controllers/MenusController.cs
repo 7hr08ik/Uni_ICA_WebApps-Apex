@@ -2,11 +2,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
 
+// Add :int as workaround for issue with read write
+
 [Route("api/[controller]")]
 [ApiController]
 public class MenusController : ControllerBase
 {
-    // Dependency injection of the MenuDbContext
     private readonly MenuDbContext _context;
     public MenusController(MenuDbContext context)
     {
@@ -21,7 +22,6 @@ public class MenusController : ControllerBase
     }
 
     // GET: api/Menu/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
     [HttpGet("{menuid:int}")]
     public async Task<ActionResult<Menu>> GetMenu(int menuid)
     {
@@ -36,7 +36,7 @@ public class MenusController : ControllerBase
     }
 
     // PUT: api/Menu/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{menuid:int}")]
     public async Task<IActionResult> PutMenu(int? menuid, Menu menu)
     {
@@ -67,7 +67,7 @@ public class MenusController : ControllerBase
     }
 
     // POST: api/Menu
-    // Add :int as workaround for issue with routing and int parameters in the URL
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
     public async Task<ActionResult<Menu>> PostMenu(Menu menu)
     {
@@ -78,7 +78,6 @@ public class MenusController : ControllerBase
     }
 
     // DELETE: api/Menu/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
     [HttpDelete("{menuid:int}")]
     public async Task<IActionResult> DeleteMenu(int? menuid)
     {

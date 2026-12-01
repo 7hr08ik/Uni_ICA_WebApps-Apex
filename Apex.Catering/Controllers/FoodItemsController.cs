@@ -2,11 +2,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
 
+// Add :int as workaround for issue with read write
+
 [Route("api/[controller]")]
 [ApiController]
 public class FoodItemsController : ControllerBase
 {
-    // Dependency injection of the MenuDbContext
     private readonly MenuDbContext _context;
     public FoodItemsController(MenuDbContext context)
     {
@@ -21,7 +22,6 @@ public class FoodItemsController : ControllerBase
     }
 
     // GET: api/FoodItem/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
     [HttpGet("{fooditemid:int}")]
     public async Task<ActionResult<FoodItem>> GetFoodItem(int fooditemid)
     {
@@ -36,7 +36,7 @@ public class FoodItemsController : ControllerBase
     }
 
     // PUT: api/FoodItem/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{fooditemid:int}")]
     public async Task<IActionResult> PutFoodItem(int? fooditemid, FoodItem fooditem)
     {
@@ -78,7 +78,6 @@ public class FoodItemsController : ControllerBase
     }
 
     // DELETE: api/FoodItem/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
     [HttpDelete("{fooditemid:int}")]
     public async Task<IActionResult> DeleteFoodItem(int? fooditemid)
     {

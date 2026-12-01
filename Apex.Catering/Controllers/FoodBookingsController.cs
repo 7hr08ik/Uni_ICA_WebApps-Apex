@@ -6,8 +6,6 @@ using Apex.Catering.Data;
 [ApiController]
 public class FoodBookingsController : ControllerBase
 {
-
-    // Dependency injection of the MenuDbContext
     private readonly MenuDbContext _context;
     public FoodBookingsController(MenuDbContext context)
     {
@@ -22,8 +20,7 @@ public class FoodBookingsController : ControllerBase
     }
 
     // GET: api/FoodBooking/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
-    [HttpGet("{foodbookingid:int}")]
+    [HttpGet("{foodbookingid}")]
     public async Task<ActionResult<FoodBooking>> GetFoodBooking(int foodbookingid)
     {
         var foodbooking = await _context.FoodBookings.FindAsync(foodbookingid);
@@ -37,8 +34,8 @@ public class FoodBookingsController : ControllerBase
     }
 
     // PUT: api/FoodBooking/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
-    [HttpPut("{foodbookingid:int}")]
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPut("{foodbookingid}")]
     public async Task<IActionResult> PutFoodBooking(int? foodbookingid, FoodBooking foodbooking)
     {
         if (foodbookingid != foodbooking.FoodBookingId)
@@ -68,6 +65,7 @@ public class FoodBookingsController : ControllerBase
     }
 
     // POST: api/FoodBooking
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
     public async Task<ActionResult<FoodBooking>> PostFoodBooking(FoodBooking foodbooking)
     {
@@ -78,8 +76,7 @@ public class FoodBookingsController : ControllerBase
     }
 
     // DELETE: api/FoodBooking/5
-    // Add :int as workaround for issue with routing and int parameters in the URL
-    [HttpDelete("{foodbookingid:int}")]
+    [HttpDelete("{foodbookingid}")]
     public async Task<IActionResult> DeleteFoodBooking(int? foodbookingid)
     {
         var foodbooking = await _context.FoodBookings.FindAsync(foodbookingid);
