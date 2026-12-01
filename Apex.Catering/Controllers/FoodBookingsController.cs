@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
 
+// Add :int as workaround for issue with read write
+
 [Route("api/[controller]")]
 [ApiController]
 public class FoodBookingsController : ControllerBase
@@ -20,7 +22,7 @@ public class FoodBookingsController : ControllerBase
     }
 
     // GET: api/FoodBooking/5
-    [HttpGet("{foodbookingid}")]
+    [HttpGet("{foodbookingid:int}")]
     public async Task<ActionResult<FoodBooking>> GetFoodBooking(int foodbookingid)
     {
         var foodbooking = await _context.FoodBookings.FindAsync(foodbookingid);
@@ -35,7 +37,7 @@ public class FoodBookingsController : ControllerBase
 
     // PUT: api/FoodBooking/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPut("{foodbookingid}")]
+    [HttpPut("{foodbookingid:int}")]
     public async Task<IActionResult> PutFoodBooking(int? foodbookingid, FoodBooking foodbooking)
     {
         if (foodbookingid != foodbooking.FoodBookingId)
@@ -76,7 +78,7 @@ public class FoodBookingsController : ControllerBase
     }
 
     // DELETE: api/FoodBooking/5
-    [HttpDelete("{foodbookingid}")]
+    [HttpDelete("{foodbookingid:int}")]
     public async Task<IActionResult> DeleteFoodBooking(int? foodbookingid)
     {
         var foodbooking = await _context.FoodBookings.FindAsync(foodbookingid);
