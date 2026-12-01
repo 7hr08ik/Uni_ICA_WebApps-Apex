@@ -21,7 +21,8 @@ public class FoodItemsController : ControllerBase
     }
 
     // GET: api/FoodItem/5
-    [HttpGet("{fooditemid}")]
+    // Add :int as workaround for issue with routing and int parameters in the URL
+    [HttpGet("{fooditemid:int}")]
     public async Task<ActionResult<FoodItem>> GetFoodItem(int fooditemid)
     {
         var fooditem = await _context.FoodItems.FindAsync(fooditemid);
@@ -35,8 +36,8 @@ public class FoodItemsController : ControllerBase
     }
 
     // PUT: api/FoodItem/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPut("{fooditemid}")]
+    // Add :int as workaround for issue with routing and int parameters in the URL
+    [HttpPut("{fooditemid:int}")]
     public async Task<IActionResult> PutFoodItem(int? fooditemid, FoodItem fooditem)
     {
         if (fooditemid != fooditem.FoodItemId)
@@ -77,7 +78,8 @@ public class FoodItemsController : ControllerBase
     }
 
     // DELETE: api/FoodItem/5
-    [HttpDelete("{fooditemid}")]
+    // Add :int as workaround for issue with routing and int parameters in the URL
+    [HttpDelete("{fooditemid:int}")]
     public async Task<IActionResult> DeleteFoodItem(int? fooditemid)
     {
         var fooditem = await _context.FoodItems.FindAsync(fooditemid);

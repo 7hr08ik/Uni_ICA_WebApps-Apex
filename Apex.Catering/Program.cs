@@ -6,13 +6,7 @@ var connectionString = builder.Configuration.GetConnectionString("MenuDbContext"
 
 // Add services to the container.
 builder.Services.AddControllers();  // Register controllers with the framework
-
-// Fix broken OpenApi registration due to version mismatch with Microsoft.OpenApi
-// builder.Services.AddOpenApi();      // Register OpenAPI/Swagger services - Original
-builder.Services.AddOpenApi(options =>
-{
-    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_0;
-});
+builder.Services.AddOpenApi();      // Register OpenAPI/Swagger services - Original
 
 // Register the MenuDbContext.
 builder.Services.AddDbContext<MenuDbContext>();

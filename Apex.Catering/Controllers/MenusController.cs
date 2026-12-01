@@ -21,7 +21,8 @@ public class MenusController : ControllerBase
     }
 
     // GET: api/Menu/5
-    [HttpGet("{menuid}")]
+    // Add :int as workaround for issue with routing and int parameters in the URL
+    [HttpGet("{menuid:int}")]
     public async Task<ActionResult<Menu>> GetMenu(int menuid)
     {
         var menu = await _context.Menus.FindAsync(menuid);
@@ -35,8 +36,8 @@ public class MenusController : ControllerBase
     }
 
     // PUT: api/Menu/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPut("{menuid}")]
+    // Add :int as workaround for issue with routing and int parameters in the URL
+    [HttpPut("{menuid:int}")]
     public async Task<IActionResult> PutMenu(int? menuid, Menu menu)
     {
         if (menuid != menu.MenuId)
@@ -66,7 +67,7 @@ public class MenusController : ControllerBase
     }
 
     // POST: api/Menu
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // Add :int as workaround for issue with routing and int parameters in the URL
     [HttpPost]
     public async Task<ActionResult<Menu>> PostMenu(Menu menu)
     {
@@ -77,7 +78,8 @@ public class MenusController : ControllerBase
     }
 
     // DELETE: api/Menu/5
-    [HttpDelete("{menuid}")]
+    // Add :int as workaround for issue with routing and int parameters in the URL
+    [HttpDelete("{menuid:int}")]
     public async Task<IActionResult> DeleteMenu(int? menuid)
     {
         var menu = await _context.Menus.FindAsync(menuid);

@@ -2,10 +2,15 @@ using Apex.Catering.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
+// This file was generated using Copilot.
+// For some unknown reason scaffolding the controller for the MenuFoodItem model fails, so `Add with copilot` used
+// This is what it generated, i added comments.
+
 [Route("api/[controller]")]
 [ApiController]
 public class MenuFoodItemsController : ControllerBase
 {
+    // Dependency injection of the MenuDbContext
     private readonly MenuDbContext _context;
 
     public MenuFoodItemsController(MenuDbContext context)
@@ -13,6 +18,7 @@ public class MenuFoodItemsController : ControllerBase
         _context = context;
     }
 
+    // GET: api/FoodItem
     [HttpGet]
     public async Task<ActionResult<IEnumerable<MenuFoodItem>>> GetMenuFoodItems()
     {
@@ -22,6 +28,8 @@ public class MenuFoodItemsController : ControllerBase
             .ToListAsync();
     }
 
+    // GET: api/FoodItem/5
+    // Add :int as workaround for issue with routing and int parameters in the URL
     [HttpGet("{menuId:int}/{foodItemId:int}")]
     public async Task<ActionResult<MenuFoodItem>> GetMenuFoodItem(int menuId, int foodItemId)
     {
@@ -38,6 +46,8 @@ public class MenuFoodItemsController : ControllerBase
         return menuFoodItem;
     }
 
+    // PUT: api/FoodItem/5
+    // Add :int as workaround for issue with routing and int parameters in the URL
     [HttpPut("{menuId:int}/{foodItemId:int}")]
     public async Task<IActionResult> PutMenuFoodItem(
         int menuId,
@@ -68,6 +78,7 @@ public class MenuFoodItemsController : ControllerBase
         return NoContent();
     }
 
+    // POST: api/FoodItem
     [HttpPost]
     public async Task<ActionResult<MenuFoodItem>> PostMenuFoodItem(MenuFoodItem menuFoodItem)
     {
@@ -93,6 +104,8 @@ public class MenuFoodItemsController : ControllerBase
             menuFoodItem);
     }
 
+    // DELETE: api/FoodItem/5
+    // Add :int as workaround for issue with routing and int parameters in the URL
     [HttpDelete("{menuId:int}/{foodItemId:int}")]
     public async Task<IActionResult> DeleteMenuFoodItem(int menuId, int foodItemId)
     {
