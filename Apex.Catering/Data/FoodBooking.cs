@@ -9,7 +9,7 @@ namespace Apex.Catering.Data
         public required int FoodBookingId { get; set; }
 
         // ClientReferenceId = int
-        public int ClientReferenceId { get; set; }
+        public required int ClientReferenceId { get; set; }
 
         // NumberOfGuests = int
         public int NumberOfGuests { get; set; }
@@ -20,6 +20,5 @@ namespace Apex.Catering.Data
         // Add relationship to Menu
         // ? on the recieving end of the relationship to allow for null values, as a FoodBooking may not have a Menu assigned yet
         public Menu? Menu { get; set; }
-
     }
 }

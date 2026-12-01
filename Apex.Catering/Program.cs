@@ -1,8 +1,15 @@
-using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("MenuDbContext") ?? throw new InvalidOperationException("Connection string 'MenuDbContext' not found.");
+
+// Configure OpenAPI JSON options for .NET 10
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+});
 
 // Add services to the container.
 builder.Services.AddControllers();  // Register controllers with the framework
