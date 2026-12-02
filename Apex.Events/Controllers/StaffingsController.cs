@@ -1,0 +1,95 @@
+using Apex.Events.Data;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace Apex.Events.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class StaffingsController : ControllerBase
+{
+    private readonly EventsDbContext _context;
+
+    public StaffingsController(EventsDbContext context)
+    {
+        _context = context;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<Staffing>>> GetStaffings()
+    {
+        return await _context.Staffings.ToListAsync();
+    }
+
+    [HttpGet("{eventid:int}/{staffid:int}")]
+    public async Task<ActionResult<Staffing>> GetStaffing(int eventId, int staffId)
+    {
+        var staffing = await _context.Staffings.FindAsync(new object[] { eventId, staffId });
+
+        if (staffing == null)
+        {
+            return NotFound();
+        }
+
+        return staffing;
+    }
+
+    [HttpPut("{eventid:int}/{staffid:int}")]
+    public async Task<IActionResult> PutStaffing(int eventId, int staffId, Staffing staffing)
+    {
+        if (eventId != staffing.EventId || staffId != staffing.StaffId)
+        {
+            return BadRequest();
+        }
+
+        _context.Entry(staffing).State = EntityState.Modified;
+
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!StaffingExists(eventId, staffId))
+            {
+                return NotFound();
+            }
+
+            throw;
+        }
+
+        return NoContent();
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Staffing>> PostStaffing(Staffing staffing)
+    {
+        _context.Staffings.Add(staffing);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(
+            nameof(GetStaffing),
+            new { eventId = staffing.EventId, staffId = staffing.StaffId },
+            staffing);
+    }
+
+    [HttpDelete("{eventid:int}/{staffid:int}")]
+    public async Task<IActionResult> DeleteStaffing(int eventId, int staffId)
+    {
+        var staffing = await _context.Staffings.FindAsync(new object[] { eventId, staffId });
+        if (staffing == null)
+        {
+            return NotFound();
+        }
+
+        _context.Staffings.Remove(staffing);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    private bool StaffingExists(int eventId, int staffId)
+    {
+        return _context.Staffings.Any(e => e.EventId == eventId && e.StaffId == staffId);
+    }
+}
