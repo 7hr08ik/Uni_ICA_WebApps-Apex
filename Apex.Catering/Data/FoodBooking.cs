@@ -19,6 +19,6 @@
         public Menu? Menu { get; set; }
 
         // Add relationship to Event - (One optional to one)
-        //public Apex.Events.Event? Event { get; set; }
+        //public using Apex.Events.Data.Event? Event { get; set; }
     }
 }

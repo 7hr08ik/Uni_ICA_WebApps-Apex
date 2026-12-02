@@ -24,5 +24,8 @@ namespace Apex.Venues.Data
 
         public DateTime WhenMade { get; set; }
 
+        // Add relationship to Event - (One optional to one)
+        //public EventId? Event { get; set; }
+
     }
 }

@@ -20,7 +20,7 @@ namespace Apex.Catering.Data
             // Get the path to the database file
             var folder = Environment.SpecialFolder.MyDocuments;
             var path = Environment.GetFolderPath(folder);
-            DbPath = System.IO.Path.Join(path, "[E4491341-Rob-Hickling]ICA-WebApps.db");
+            DbPath = System.IO.Path.Join(path, "[E4491341-Rob-Hickling]ICA-WebApps-MenuDB.db");
         }
 
         // OnConfiguring method to specify the SQLite DB
@@ -44,7 +44,7 @@ namespace Apex.Catering.Data
                 .WithMany(m => m.MenuFoodItems)
                 .HasForeignKey(mfi => mfi.MenuId);
 
-            // Setup FoodItem Relationship to MenuFoodItem
+            // Setup MenuFoodItem Relationship to FoodItem
             builder.Entity<MenuFoodItem>()
                 .HasOne(mfi => mfi.FoodItem)
                 .WithMany(fi => fi.MenuFoodItems)
