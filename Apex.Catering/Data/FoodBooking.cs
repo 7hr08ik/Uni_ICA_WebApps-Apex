@@ -1,24 +1,24 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Apex.Catering.Data
+﻿namespace Apex.Catering.Data
 {
     public class FoodBooking
     {
-        // FoodBookingId = int
-        [Key]
+        // FoodBookingId
         public required int FoodBookingId { get; set; }
 
-        // ClientReferenceId = int
+        // ClientReferenceId
         public required int ClientReferenceId { get; set; }
 
-        // NumberOfGuests = int
+        // NumberOfGuests
         public int NumberOfGuests { get; set; }
 
-        //MenuId = int
+        //MenuId
         public int MenuId { get; set; }
 
-        // Add relationship to Menu
+        // Add relationship to Menu - (Many side)
         // ? on the recieving end of the relationship to allow for null values, as a FoodBooking may not have a Menu assigned yet
         public Menu? Menu { get; set; }
+
+        // Add relationship to Event - (One optional to one)
+        //public Apex.Events.Event? Event { get; set; }
     }
 }

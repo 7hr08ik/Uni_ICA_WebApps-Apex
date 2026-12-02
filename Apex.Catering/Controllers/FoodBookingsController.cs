@@ -35,6 +35,18 @@ public class FoodBookingsController : ControllerBase
         return foodbooking;
     }
 
+    // POST: api/FoodBooking
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPost]
+    public async Task<ActionResult<FoodBooking>> PostFoodBooking(FoodBooking foodbooking)
+    {
+        _context.FoodBookings.Add(foodbooking);
+        await _context.SaveChangesAsync();
+
+        // Returns FoodBooking as confirmation
+        return CreatedAtAction("GetFoodBooking", new { foodbookingid = foodbooking.FoodBookingId }, foodbooking);
+    }
+
     // PUT: api/FoodBooking/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{foodbookingid:int}")]
@@ -63,17 +75,8 @@ public class FoodBookingsController : ControllerBase
             }
         }
 
-        return NoContent();
-    }
-
-    // POST: api/FoodBooking
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPost]
-    public async Task<ActionResult<FoodBooking>> PostFoodBooking(FoodBooking foodbooking)
-    {
-        _context.FoodBookings.Add(foodbooking);
-        await _context.SaveChangesAsync();
-
+        //return NoContent();
+        // Returns FoodBooking as confirmation
         return CreatedAtAction("GetFoodBooking", new { foodbookingid = foodbooking.FoodBookingId }, foodbooking);
     }
 
