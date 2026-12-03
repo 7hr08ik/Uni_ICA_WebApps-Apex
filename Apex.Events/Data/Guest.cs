@@ -10,9 +10,9 @@ namespace Apex.Events.Data
     {
         public int GuestId { get; set; }
         [MinLength(1), MaxLength(50)]
-        public required string FirstName { get; set; }
+        public string FirstName { get; set; }
         [MinLength(1), MaxLength(50)]
-        public required string LastName { get; set; }
+        public string LastName { get; set; }
         [EmailAddress]
         [MinLength(5), MaxLength(50)]
         public string? Email { get; set; }
