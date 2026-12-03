@@ -9,7 +9,8 @@ namespace Apex.Events.Data
     {
         public int EventId { get; set; }
         [MinLength(1), MaxLength(100)]
-        public string Title { get; set; }
+        public required string Title { get; set; }
+        [Required]
         public DateTime EventDate { get; set; }
         [MinLength(3), MaxLength(3)]
         public string EventTypeId { get; set; }

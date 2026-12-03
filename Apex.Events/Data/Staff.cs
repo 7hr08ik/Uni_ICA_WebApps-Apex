@@ -9,16 +9,16 @@ namespace Apex.Events.Data
     {
         public int StaffId { get; set; }
         [MinLength(1), MaxLength(50)]
-        public string FirstName { get; set; }
+        public required string FirstName { get; set; }
         [MinLength(1), MaxLength(50)]
-        public string LastName { get; set; }
+        public required string LastName { get; set; }
         [EmailAddress]
         [MinLength(5), MaxLength(50)]
         public string? Email { get; set; }
         [Phone]
         [MinLength(10), MaxLength(15)]
         public string? Phone { get; set; }
-        public string Role { get; set; }
+        public required string Role { get; set; }
         public bool IsFirstAider { get; set; }
 
         // Add relationship to Staffing - (One to many)
