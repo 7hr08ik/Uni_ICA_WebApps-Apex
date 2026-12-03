@@ -68,6 +68,16 @@ public class GuestBookingsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<GuestBooking>> PostGuestBooking(GuestBooking guestBooking)
     {
+        // Validate that the Event and Guest exist before adding the booking
+        if (!_context.Events.Any(e => e.EventId == guestBooking.EventId))
+        {
+            return BadRequest("Event not found.");
+        }
+        if (!_context.Guests.Any(g => g.GuestId == guestBooking.GuestId))
+        {
+            return BadRequest("Guest not found.");
+        }
+
         _context.GuestBookings.Add(guestBooking);
         await _context.SaveChangesAsync();
 

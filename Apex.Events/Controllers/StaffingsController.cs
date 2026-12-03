@@ -69,6 +69,16 @@ public class StaffingsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Staffing>> PostStaffing(Staffing staffing)
     {
+        // Validate that the Event and Staff exist before adding the assignment
+        if (!_context.Events.Any(e => e.EventId == staffing.EventId))
+        {
+            return BadRequest("Event not found.");
+        }
+        if (!_context.Staff.Any(s => s.StaffId == staffing.StaffId))
+        {
+            return BadRequest("Staff not found.");
+        }
+
         _context.Staffings.Add(staffing);
         await _context.SaveChangesAsync();
 
