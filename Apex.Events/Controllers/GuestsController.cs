@@ -12,7 +12,8 @@ public class GuestsController : ControllerBase
 
     public GuestsController(EventsDbContext context)
     {
-        _context = context;
+        _context = context;// DI system injects TrainersDbContext (context) 
+                           //    is copied to a local variable
     }
 
     [HttpGet]
@@ -21,10 +22,10 @@ public class GuestsController : ControllerBase
         return await _context.Guests.ToListAsync();
     }
 
-    [HttpGet("{guestid:int}")]
-    public async Task<ActionResult<Guest>> GetGuest(int id)
+    [HttpGet("{guestId:int}")]
+    public async Task<ActionResult<Guest>> GetGuest(int guestId)
     {
-        var guest = await _context.Guests.FindAsync(id);
+        var guest = await _context.Guests.FindAsync(guestId);
 
         if (guest == null)
         {
@@ -34,10 +35,11 @@ public class GuestsController : ControllerBase
         return guest;
     }
 
-    [HttpPut("{guestid:int}")]
-    public async Task<IActionResult> PutGuest(int id, Guest guest)
+
+    [HttpPut("{guestId:int}")]
+    public async Task<IActionResult> PutGuest(int guestId, Guest guest)
     {
-        if (id != guest.GuestId)
+        if (guestId != guest.GuestId)
         {
             return BadRequest();
         }
@@ -50,7 +52,7 @@ public class GuestsController : ControllerBase
         }
         catch (DbUpdateConcurrencyException)
         {
-            if (!GuestExists(id))
+            if (!GuestExists(guestId))
             {
                 return NotFound();
             }
@@ -70,10 +72,11 @@ public class GuestsController : ControllerBase
         return CreatedAtAction(nameof(GetGuest), new { id = guest.GuestId }, guest);
     }
 
-    [HttpDelete("{guestid:int}")]
-    public async Task<IActionResult> DeleteGuest(int id)
+
+    [HttpDelete("{guestId:int}")]
+    public async Task<IActionResult> DeleteGuest(int guestId)
     {
-        var guest = await _context.Guests.FindAsync(id);
+        var guest = await _context.Guests.FindAsync(guestId);
         if (guest == null)
         {
             return NotFound();
@@ -85,8 +88,8 @@ public class GuestsController : ControllerBase
         return NoContent();
     }
 
-    private bool GuestExists(int id)
+    private bool GuestExists(int guestId)
     {
-        return _context.Guests.Any(e => e.GuestId == id);
+        return _context.Guests.Any(e => e.GuestId == guestId);
     }
 }

@@ -12,7 +12,8 @@ public class StaffController : ControllerBase
 
     public StaffController(EventsDbContext context)
     {
-        _context = context;
+        _context = context;// DI system injects TrainersDbContext (context) 
+                           //    is copied to a local variable
     }
 
     [HttpGet]
@@ -20,10 +21,10 @@ public class StaffController : ControllerBase
     {
         return await _context.Staff.ToListAsync();
     }
-    [HttpGet("{staffid:int}")]
-    public async Task<ActionResult<Staff>> GetStaff(int id)
+    [HttpGet("{staffId:int}")]
+    public async Task<ActionResult<Staff>> GetStaff(int staffId)
     {
-        var staff = await _context.Staff.FindAsync(id);
+        var staff = await _context.Staff.FindAsync(staffId);
 
         if (staff == null)
         {
@@ -33,10 +34,10 @@ public class StaffController : ControllerBase
         return staff;
     }
 
-    [HttpPut("{staffid:int}")]
-    public async Task<IActionResult> PutStaff(int id, Staff staff)
+    [HttpPut("{staffId:int}")]
+    public async Task<IActionResult> PutStaff(int staffId, Staff staff)
     {
-        if (id != staff.StaffId)
+        if (staffId != staff.StaffId)
         {
             return BadRequest();
         }
@@ -49,7 +50,7 @@ public class StaffController : ControllerBase
         }
         catch (DbUpdateConcurrencyException)
         {
-            if (!StaffExists(id))
+            if (!StaffExists(staffId))
             {
                 return NotFound();
             }
@@ -69,10 +70,11 @@ public class StaffController : ControllerBase
         return CreatedAtAction(nameof(GetStaff), new { id = staff.StaffId }, staff);
     }
 
-    [HttpDelete("{staffid:int}")]
-    public async Task<IActionResult> DeleteStaff(int id)
+
+    [HttpDelete("{staffId:int}")]
+    public async Task<IActionResult> DeleteStaff(int staffId)
     {
-        var staff = await _context.Staff.FindAsync(id);
+        var staff = await _context.Staff.FindAsync(staffId);
         if (staff == null)
         {
             return NotFound();
@@ -84,8 +86,8 @@ public class StaffController : ControllerBase
         return NoContent();
     }
 
-    private bool StaffExists(int id)
+    private bool StaffExists(int staffId)
     {
-        return _context.Staff.Any(e => e.StaffId == id);
+        return _context.Staff.Any(e => e.StaffId == staffId);
     }
 }

@@ -12,7 +12,8 @@ public class EventsController : ControllerBase
 
     public EventsController(EventsDbContext context)
     {
-        _context = context;
+        _context = context;// DI system injects TrainersDbContext (context) 
+                           //    is copied to a local variable
     }
 
     [HttpGet]
@@ -21,10 +22,11 @@ public class EventsController : ControllerBase
         return await _context.Events.ToListAsync();
     }
 
-    [HttpGet("{eventid:int}")]
-    public async Task<ActionResult<Event>> GetEvent(int id)
+
+    [HttpGet("{eventId:int}")]
+    public async Task<ActionResult<Event>> GetEvent(int eventId)
     {
-        var @event = await _context.Events.FindAsync(id);
+        var @event = await _context.Events.FindAsync(eventId);
 
         if (@event == null)
         {
@@ -34,10 +36,10 @@ public class EventsController : ControllerBase
         return @event;
     }
 
-    [HttpPut("{eventid:int}")]
-    public async Task<IActionResult> PutEvent(int id, Event @event)
+    [HttpPut("{eventId:int}")]
+    public async Task<IActionResult> PutEvent(int eventId, Event @event)
     {
-        if (id != @event.EventId)
+        if (eventId != @event.EventId)
         {
             return BadRequest();
         }
@@ -50,7 +52,7 @@ public class EventsController : ControllerBase
         }
         catch (DbUpdateConcurrencyException)
         {
-            if (!EventExists(id))
+            if (!EventExists(eventId))
             {
                 return NotFound();
             }
@@ -70,10 +72,10 @@ public class EventsController : ControllerBase
         return CreatedAtAction(nameof(GetEvent), new { id = @event.EventId }, @event);
     }
 
-    [HttpDelete("{eventid:int}")]
-    public async Task<IActionResult> DeleteEvent(int id)
+    [HttpDelete("{eventId:int}")]
+    public async Task<IActionResult> DeleteEvent(int eventId)
     {
-        var @event = await _context.Events.FindAsync(id);
+        var @event = await _context.Events.FindAsync(eventId);
         if (@event == null)
         {
             return NotFound();
@@ -85,8 +87,8 @@ public class EventsController : ControllerBase
         return NoContent();
     }
 
-    private bool EventExists(int id)
+    private bool EventExists(int eventId)
     {
-        return _context.Events.Any(e => e.EventId == id);
+        return _context.Events.Any(e => e.EventId == eventId);
     }
 }

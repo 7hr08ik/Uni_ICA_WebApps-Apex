@@ -12,7 +12,8 @@ public class StaffingsController : ControllerBase
 
     public StaffingsController(EventsDbContext context)
     {
-        _context = context;
+        _context = context;// DI system injects TrainersDbContext (context) 
+                           //    is copied to a local variable
     }
 
     [HttpGet]
@@ -21,7 +22,7 @@ public class StaffingsController : ControllerBase
         return await _context.Staffings.ToListAsync();
     }
 
-    [HttpGet("{eventid:int}/{staffid:int}")]
+    [HttpGet("{eventId:int}/{staffId:int}")]
     public async Task<ActionResult<Staffing>> GetStaffing(int eventId, int staffId)
     {
         var staffing = await _context.Staffings.FindAsync(new object[] { eventId, staffId });
@@ -34,7 +35,7 @@ public class StaffingsController : ControllerBase
         return staffing;
     }
 
-    [HttpPut("{eventid:int}/{staffid:int}")]
+    [HttpPut("{eventId:int}/{staffId:int}")]
     public async Task<IActionResult> PutStaffing(int eventId, int staffId, Staffing staffing)
     {
         if (eventId != staffing.EventId || staffId != staffing.StaffId)
@@ -73,7 +74,7 @@ public class StaffingsController : ControllerBase
             staffing);
     }
 
-    [HttpDelete("{eventid:int}/{staffid:int}")]
+    [HttpDelete("{eventId:int}/{staffId:int}")]
     public async Task<IActionResult> DeleteStaffing(int eventId, int staffId)
     {
         var staffing = await _context.Staffings.FindAsync(new object[] { eventId, staffId });

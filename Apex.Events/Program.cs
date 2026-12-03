@@ -17,22 +17,15 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure the HTTP request pipeline. (Copied from Catering)
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.UseHsts();
+    AddTestData(app); // Add test data to the database (Synchronous)
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "Events.Api v1");
     });
-}
-else
-{
-    app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    AddTestData(app);
-    app.UseHsts();
 }
 
 app.UseHttpsRedirection();

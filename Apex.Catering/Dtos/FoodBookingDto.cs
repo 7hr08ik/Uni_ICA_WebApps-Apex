@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Apex.Catering.Dtos
+﻿namespace Apex.Catering.Dtos
 {
     public class FoodBookingDto
     {

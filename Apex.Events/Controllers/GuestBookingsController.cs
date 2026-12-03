@@ -21,7 +21,7 @@ public class GuestBookingsController : ControllerBase
         return await _context.GuestBookings.ToListAsync();
     }
 
-    [HttpGet("{eventid:int}/{guestid:int}")]
+    [HttpGet("{eventId:int}/{guestId:int}")]
     public async Task<ActionResult<GuestBooking>> GetGuestBooking(int eventId, int guestId)
     {
         var guestBooking = await _context.GuestBookings.FindAsync(new object[] { eventId, guestId });
@@ -34,7 +34,7 @@ public class GuestBookingsController : ControllerBase
         return guestBooking;
     }
 
-    [HttpPut("{eventid:int}/{guestid:int}")]
+    [HttpPut("{eventId:int}/{guestId:int}")]
     public async Task<IActionResult> PutGuestBooking(int eventId, int guestId, GuestBooking guestBooking)
     {
         if (eventId != guestBooking.EventId || guestId != guestBooking.GuestId)
@@ -73,7 +73,7 @@ public class GuestBookingsController : ControllerBase
             guestBooking);
     }
 
-    [HttpDelete("{eventid:int}/{guestId:int}")]
+    [HttpDelete("{eventId:int}/{guestId:int}")]
     public async Task<IActionResult> DeleteGuestBooking(int eventId, int guestId)
     {
         var guestBooking = await _context.GuestBookings.FindAsync(new object[] { eventId, guestId });
