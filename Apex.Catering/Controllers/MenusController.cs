@@ -4,6 +4,10 @@ using Apex.Catering.Data;
 
 // Add :int as workaround for issue with read write
 
+/// <summary>
+/// Provides API endpoints for managing menus.
+/// </summary>
+/// <remarks>Supports retrieving, creating, updating, and deleting menu records.</remarks>
 [Route("api/[controller]")]
 [ApiController]
 public class MenusController : ControllerBase

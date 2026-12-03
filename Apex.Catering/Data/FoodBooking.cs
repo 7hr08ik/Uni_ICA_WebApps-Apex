@@ -1,17 +1,14 @@
 ﻿namespace Apex.Catering.Data
 {
+    /// <summary>
+    /// Represents a food booking for an event.
+    /// </summary>
+    /// <remarks>Contains the client reference, guest count, and optional menu assignment.</remarks>
     public class FoodBooking
     {
-        // FoodBookingId
         public required int FoodBookingId { get; set; }
-
-        // ClientReferenceId
         public required int ClientReferenceId { get; set; }
-
-        // NumberOfGuests
         public int NumberOfGuests { get; set; }
-
-        //MenuId
         public int MenuId { get; set; }
 
         // Add relationship to Menu - (Many side)

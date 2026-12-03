@@ -1,11 +1,11 @@
 ﻿namespace Apex.Events.Data
 {
+    /// <summary>
+    /// Represents the staffing assignment for an event and a staff member.
+    /// </summary>
     public class Staffing
     {
-        // Event ID
         public int EventId { get; set; }
-
-        // Staff ID
         public int StaffId { get; set; }
 
         // Add relationship to Staff - (Many side)

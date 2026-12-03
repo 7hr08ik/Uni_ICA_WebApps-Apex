@@ -1,14 +1,12 @@
 ﻿namespace Apex.Events.Data
 {
+    /// <summary>
+    /// Represents a guest's attendance for an event.
+    /// </summary>
     public class GuestBooking
     {
-        // Event ID
         public int EventId { get; set; }
-
-        // Guest ID
         public int GuestId { get; set; }
-
-        // Is Attending?
         public bool IsAttending { get; set; }
 
         // Add relationship to Event - (Many side)

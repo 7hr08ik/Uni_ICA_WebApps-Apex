@@ -4,6 +4,11 @@
 // The database is created in the user's Documents folder, and is called [E4491341-Rob-Hickling]ICA-WebApps.db
 namespace Apex.Catering.Data
 {
+    /// <summary>
+    /// Provides Entity Framework Core access to menu-related data.
+    /// </summary>
+    /// <remarks>Uses a SQLite database stored in the user's Documents folder and configures the composite key
+    /// and relationships for menu items.</remarks>
     public class MenuDbContext : DbContext
     {
         // Use DbSet to create a table for each of the classes in the Data folder

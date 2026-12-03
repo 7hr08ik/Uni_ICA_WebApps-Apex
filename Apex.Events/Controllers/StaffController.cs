@@ -2,8 +2,13 @@ using Apex.Events.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
+// Add :int as workaround for issue with read write
 namespace Apex.Events.Controllers;
 
+/// <summary>
+/// Provides API endpoints for managing staff records.
+/// </summary>
+/// <remarks>Supports retrieving, creating, updating, and deleting staff records.</remarks>
 [Route("api/[controller]")]
 [ApiController]
 public class StaffController : ControllerBase

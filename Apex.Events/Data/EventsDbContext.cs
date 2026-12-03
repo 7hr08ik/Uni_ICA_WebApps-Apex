@@ -2,6 +2,11 @@
 
 namespace Apex.Events.Data
 {
+    /// <summary>
+    /// Represents the Entity Framework Core database context for event management data.
+    /// </summary>
+    /// <remarks>Uses SQLite for persistence and configures entities, composite keys, and relationships for
+    /// events, guests, staff, bookings, and staffing assignments.</remarks>
     public class EventsDbContext : DbContext
     {
         // Notes
@@ -10,15 +15,10 @@ namespace Apex.Events.Data
         // - the instance/object name is normally plural
         // - by default, the instance name will become the table name
 
-        // Event table
         public DbSet<Event> Events { get; set; } = null!;
-        // Guest table
         public DbSet<Guest> Guests { get; set; } = null!;
-        // GuestBooking table
         public DbSet<GuestBooking> GuestBookings { get; set; } = null!;
-        // Staff table
         public DbSet<Staff> Staff { get; set; } = null!;
-        // Staffing table
         public DbSet<Staffing> Staffings { get; set; } = null!;
 
         // Database path
@@ -27,7 +27,6 @@ namespace Apex.Events.Data
         // Constructor to set-up the database path & name
         public EventsDbContext()
         {
-            // Get the path to the database file
             var folder = Environment.SpecialFolder.MyDocuments;
             var path = Environment.GetFolderPath(folder);
             DbPath = System.IO.Path.Join(path, "[E4491341-Rob-Hickling]ICA-WebApps-EventsDB.db");

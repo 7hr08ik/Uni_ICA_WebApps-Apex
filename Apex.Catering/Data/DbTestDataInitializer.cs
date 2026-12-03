@@ -1,5 +1,10 @@
 ﻿namespace Apex.Catering.Data
 {
+    /// <summary>
+    /// Provides test data initialization for the menu database.
+    /// </summary>
+    /// <remarks>Creates the database if necessary and seeds food items, menus, menu-to-food-item
+    /// relationships, and food bookings when no food items exist.</remarks>
     public class DbTestDataInitializer
     {
         private readonly MenuDbContext _context;

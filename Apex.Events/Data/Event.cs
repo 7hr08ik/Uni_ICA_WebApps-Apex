@@ -2,32 +2,22 @@
 
 namespace Apex.Events.Data
 {
+    /// <summary>
+    /// Represents an event.
+    /// </summary>
     public class Event
     {
-        // EventId
         public int EventId { get; set; }
-
-        // Title
         [MinLength(1), MaxLength(100)]
         public string Title { get; set; }
-
-        // Event Date
         public DateTime EventDate { get; set; }
-
-        // Event TypeId
         [MinLength(3), MaxLength(3)]
         public string EventTypeId { get; set; }
-
-        // ReservationRefernece
         [MinLength(13), MaxLength(13)]
         public string? ReservationReference { get; set; }
-
-        // VenueCode
         [MinLength(3), MaxLength(3)]
         public string? VenueCode { get; set; }
-
-        // IsCancelled = bool
-        public bool IsCancelled { get; set; }
+        public bool IsCancelled { get; set; } // Allows for soft-deletes
 
         // Add relationship to Staffing - (One to many)
         // List on the PK side of the relationship

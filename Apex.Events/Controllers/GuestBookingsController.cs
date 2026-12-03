@@ -2,8 +2,12 @@ using Apex.Events.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
+// Add :int as workaround for issue with read write
 namespace Apex.Events.Controllers;
 
+/// <summary>
+/// Provides API endpoints for managing guest bookings.
+/// </summary>
 [Route("api/[controller]")]
 [ApiController]
 public class GuestBookingsController : ControllerBase

@@ -4,6 +4,9 @@ using Apex.Catering.Data;
 
 // Add :int as workaround for issue with read write
 
+/// <summary>
+/// Provides API endpoints for managing food bookings.
+/// </summary>
 [Route("api/[controller]")]
 [ApiController]
 public class FoodBookingsController : ControllerBase

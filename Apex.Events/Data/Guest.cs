@@ -2,31 +2,24 @@
 
 namespace Apex.Events.Data
 {
+    /// <summary>
+    /// Represents a guest and their contact information.
+    /// </summary>
+    /// <remarks>Includes optional contact information and associated bookings.</remarks>
     public class Guest
     {
-        // GuestId = int
         public int GuestId { get; set; }
-
-        // FirstName = string
         [MinLength(1), MaxLength(50)]
         public string FirstName { get; set; }
-
-        // LastName = string
         [MinLength(1), MaxLength(50)]
         public string LastName { get; set; }
-
-        // Email = string
         [EmailAddress]
         [MinLength(5), MaxLength(50)]
         public string? Email { get; set; }
-
-        // Phone = string
         [Phone]
         [MinLength(10), MaxLength(15)]
         public string? Phone { get; set; }
-
-        // IsAnonymised = bool
-        public bool IsAnonymised { get; set; }
+        public bool IsAnonymised { get; set; } // When active changes the guest's personal information to anonymised values for privacy reasons.
 
         // Add relationship to GuestBooking - (One to many)
         // List on the PK side of the relationship

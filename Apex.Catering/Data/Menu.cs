@@ -2,12 +2,13 @@
 
 namespace Apex.Catering.Data
 {
+    /// <summary>
+    /// Represents a menu available for food bookings.
+    /// </summary>
+    /// <remarks>A menu can contain multiple food bookings and menu food items.</remarks>
     public class Menu
     {
-        // MenuId = int
         public int MenuId { get; set; }
-
-        // MenuName = char(50)
         [MinLength(1), MaxLength(50)]
         public required string MenuName { get; set; }
 

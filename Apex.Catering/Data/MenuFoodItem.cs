@@ -2,12 +2,12 @@
 
 namespace Apex.Catering.Data
 {
+    /// <summary>
+    /// Represents the association between a menu and a food item.
+    /// </summary>
     public class MenuFoodItem
     {
-        // MenuId
         public int MenuId { get; set; }
-
-        // FoodItemId
         public int FoodItemId { get; set; }
 
         // Add relationship Menu - (Many side)

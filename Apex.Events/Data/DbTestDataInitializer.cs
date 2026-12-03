@@ -1,5 +1,10 @@
 ﻿namespace Apex.Events.Data
 {
+    /// <summary>
+    /// Initializes the events database with test data.
+    /// </summary>
+    /// <remarks>Creates the database if necessary and populates it with events, guests, bookings, staff, and
+    /// staffing assignments when no events exist.</remarks>
     public class DbTestDataInitializer
     {
         private readonly EventsDbContext _context;
