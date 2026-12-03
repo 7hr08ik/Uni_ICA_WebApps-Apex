@@ -30,7 +30,7 @@ public class StaffController : ControllerBase
             .Include(s => s.Staffings).ThenInclude(st => st.Event)
             .ToListAsync();
 
-        return staff.Select(s => new StaffDto
+        return Ok(staff.Select(s => new StaffDto
         {
             StaffId = s.StaffId,
             FirstName = s.FirstName,
@@ -50,7 +50,7 @@ public class StaffController : ControllerBase
                     ReservationReference = st.Event.ReservationReference,
                     IsCancelled = st.Event.IsCancelled
                 }).ToList() ?? new()
-        });
+        }));
     }
 
     [HttpGet("{staffId:int}")]

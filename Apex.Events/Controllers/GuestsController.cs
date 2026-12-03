@@ -29,7 +29,7 @@ public class GuestsController : ControllerBase
             .Include(g => g.GuestBookings)
             .ToListAsync();
 
-        return guests.Select(g => new GuestDto
+        return Ok(guests.Select(g => new GuestDto
         {
             GuestId = g.GuestId,
             FirstName = g.FirstName,
@@ -43,7 +43,7 @@ public class GuestsController : ControllerBase
                 GuestId = b.GuestId,
                 IsAttending = b.IsAttending
             }).ToList() ?? new()
-        });
+        }));
     }
 
     [HttpGet("{guestId:int}")]

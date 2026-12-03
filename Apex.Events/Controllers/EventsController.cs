@@ -30,7 +30,7 @@ public class EventsController : ControllerBase
             .Include(e => e.GuestBookings)
             .ToListAsync();
 
-        return events.Select(e => new EventDto
+        return Ok(events.Select(e => new EventDto
         {
             EventId = e.EventId,
             Title = e.Title,
@@ -41,7 +41,7 @@ public class EventsController : ControllerBase
             IsCancelled = e.IsCancelled,
             StaffCount = e.Staffings?.Count ?? 0,
             GuestCount = e.GuestBookings?.Count ?? 0
-        });
+        }));
     }
 
     [HttpGet("{eventId:int}")]
