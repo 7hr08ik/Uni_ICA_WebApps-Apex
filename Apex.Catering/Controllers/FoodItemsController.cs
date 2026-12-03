@@ -24,12 +24,12 @@ public class FoodItemsController : ControllerBase
     {
         // Map entities to DTOs
         var items = await _context.FoodItems.ToListAsync();
-        return items.Select(i => new FoodItemDto
+        return Ok(items.Select(i => new FoodItemDto
         {
             FoodItemId = i.FoodItemId,
             Description = i.Description,
             UnitPrice = i.UnitPrice
-        });
+        }));
     }
 
     // GET: api/FoodItem/5

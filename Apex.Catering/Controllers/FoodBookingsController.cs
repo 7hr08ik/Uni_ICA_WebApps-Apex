@@ -24,13 +24,14 @@ public class FoodBookingsController : ControllerBase
     {
         // Map entities to DTOs
         var bookings = await _context.FoodBookings.ToListAsync();
-        return bookings.Select(b => new FoodBookingDto
+
+        return Ok(bookings.Select(static b => new FoodBookingDto
         {
             FoodBookingId = b.FoodBookingId,
             ClientReferenceId = b.ClientReferenceId,
             NumberOfGuests = b.NumberOfGuests,
             MenuId = b.MenuId
-        });
+        }));
     }
 
     // GET: api/FoodBooking/5
@@ -41,7 +42,7 @@ public class FoodBookingsController : ControllerBase
 
         if (foodbooking == null)
         {
-            return NotFound();
+            return NotFound();  
         }
 
         // Map entity to DTO

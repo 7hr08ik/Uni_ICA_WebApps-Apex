@@ -28,7 +28,7 @@ public class MenusController : ControllerBase
             .Include(m => m.MenuFoodItems).ThenInclude(mfi => mfi.FoodItem)
             .ToListAsync();
 
-        return menus.Select(m => new MenuDto
+        return Ok(menus.Select(m => new MenuDto
         {
             MenuId = m.MenuId,
             MenuName = m.MenuName,
@@ -39,7 +39,7 @@ public class MenusController : ControllerBase
                     Description = mfi.FoodItem.Description,
                     UnitPrice = mfi.FoodItem.UnitPrice
                 }).ToList() ?? new()
-        });
+        }));
     }
 
     // GET: api/Menu/5
