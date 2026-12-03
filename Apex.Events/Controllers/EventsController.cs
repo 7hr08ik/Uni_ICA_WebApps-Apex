@@ -1,4 +1,5 @@
 using Apex.Events.Data;
+using Apex.Events.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,28 +17,85 @@ public class EventsController : ControllerBase
 
     public EventsController(EventsDbContext context)
     {
-        _context = context;// DI system injects TrainersDbContext (context) 
+        _context = context;// DI system injects EventsDbContext (context)
                            //    is copied to a local variable
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Event>>> GetEvents()
+    public async Task<ActionResult<IEnumerable<EventDto>>> GetEvents()
     {
-        return await _context.Events.ToListAsync();
+        // Map entities to summary DTOs with staff/guest counts
+        var events = await _context.Events
+            .Include(e => e.Staffings)
+            .Include(e => e.GuestBookings)
+            .ToListAsync();
+
+        return events.Select(e => new EventDto
+        {
+            EventId = e.EventId,
+            Title = e.Title,
+            EventDate = e.EventDate,
+            EventTypeId = e.EventTypeId,
+            VenueCode = e.VenueCode,
+            ReservationReference = e.ReservationReference,
+            IsCancelled = e.IsCancelled,
+            StaffCount = e.Staffings?.Count ?? 0,
+            GuestCount = e.GuestBookings?.Count ?? 0
+        });
     }
 
-
     [HttpGet("{eventId:int}")]
-    public async Task<ActionResult<Event>> GetEvent(int eventId)
+    public async Task<ActionResult<EventDetailDto>> GetEvent(int eventId)
     {
-        var @event = await _context.Events.FindAsync(eventId);
+        var @event = await _context.Events
+            .Include(e => e.Staffings).ThenInclude(s => s.Staff)
+            .Include(e => e.GuestBookings).ThenInclude(g => g.Guest)
+            .FirstOrDefaultAsync(e => e.EventId == eventId);
 
         if (@event == null)
         {
             return NotFound();
         }
 
-        return @event;
+        // Map entity to detail DTO with staff and guest lists
+        return new EventDetailDto
+        {
+            EventId = @event.EventId,
+            Title = @event.Title,
+            EventDate = @event.EventDate,
+            EventTypeId = @event.EventTypeId,
+            VenueCode = @event.VenueCode,
+            ReservationReference = @event.ReservationReference,
+            IsCancelled = @event.IsCancelled,
+            Staff = @event.Staffings?.Select(s => new StaffDto
+            {
+                StaffId = s.Staff?.StaffId ?? 0,
+                FirstName = s.Staff?.FirstName ?? string.Empty,
+                LastName = s.Staff?.LastName ?? string.Empty,
+                Email = s.Staff?.Email,
+                Phone = s.Staff?.Phone,
+                Role = s.Staff?.Role ?? string.Empty,
+                IsFirstAider = s.Staff?.IsFirstAider ?? false
+            }).ToList() ?? new(),
+            Guests = @event.GuestBookings?.Select(g => new GuestDto
+            {
+                GuestId = g.Guest?.GuestId ?? 0,
+                FirstName = g.Guest?.FirstName ?? string.Empty,
+                LastName = g.Guest?.LastName ?? string.Empty,
+                Email = g.Guest?.Email,
+                Phone = g.Guest?.Phone,
+                IsAnonymised = g.Guest?.IsAnonymised ?? false,
+                Bookings = new List<GuestBookingDto>
+                {
+                    new GuestBookingDto
+                    {
+                        EventId = g.EventId,
+                        GuestId = g.GuestId,
+                        IsAttending = g.IsAttending
+                    }
+                }
+            }).ToList() ?? new()
+        };
     }
 
     [HttpPut("{eventId:int}")]
@@ -68,12 +126,23 @@ public class EventsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Event>> PostEvent(Event @event)
+    public async Task<ActionResult<EventDto>> PostEvent(Event @event)
     {
         _context.Events.Add(@event);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetEvent), new { id = @event.EventId }, @event);
+        return CreatedAtAction(nameof(GetEvent), new { eventId = @event.EventId }, new EventDto
+        {
+            EventId = @event.EventId,
+            Title = @event.Title,
+            EventDate = @event.EventDate,
+            EventTypeId = @event.EventTypeId,
+            VenueCode = @event.VenueCode,
+            ReservationReference = @event.ReservationReference,
+            IsCancelled = @event.IsCancelled,
+            StaffCount = 0,
+            GuestCount = 0
+        });
     }
 
     [HttpDelete("{eventId:int}")]
@@ -85,7 +154,9 @@ public class EventsController : ControllerBase
             return NotFound();
         }
 
-        _context.Events.Remove(@event);
+        // Soft delete: mark the event as cancelled instead of removing it,
+        // freeing any associated venue and staff (spec SHOULD requirement)
+        @event.IsCancelled = true;
         await _context.SaveChangesAsync();
 
         return NoContent();

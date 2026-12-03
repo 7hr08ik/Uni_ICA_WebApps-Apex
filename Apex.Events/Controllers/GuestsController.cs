@@ -1,4 +1,5 @@
 using Apex.Events.Data;
+using Apex.Events.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,29 +17,64 @@ public class GuestsController : ControllerBase
 
     public GuestsController(EventsDbContext context)
     {
-        _context = context;// DI system injects TrainersDbContext (context) 
+        _context = context;// DI system injects EventsDbContext (context)
                            //    is copied to a local variable
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Guest>>> GetGuests()
+    public async Task<ActionResult<IEnumerable<GuestDto>>> GetGuests()
     {
-        return await _context.Guests.ToListAsync();
+        // Map entities to DTOs
+        var guests = await _context.Guests
+            .Include(g => g.GuestBookings)
+            .ToListAsync();
+
+        return guests.Select(g => new GuestDto
+        {
+            GuestId = g.GuestId,
+            FirstName = g.FirstName,
+            LastName = g.LastName,
+            Email = g.Email,
+            Phone = g.Phone,
+            IsAnonymised = g.IsAnonymised,
+            Bookings = g.GuestBookings?.Select(b => new GuestBookingDto
+            {
+                EventId = b.EventId,
+                GuestId = b.GuestId,
+                IsAttending = b.IsAttending
+            }).ToList() ?? new()
+        });
     }
 
     [HttpGet("{guestId:int}")]
-    public async Task<ActionResult<Guest>> GetGuest(int guestId)
+    public async Task<ActionResult<GuestDto>> GetGuest(int guestId)
     {
-        var guest = await _context.Guests.FindAsync(guestId);
+        var guest = await _context.Guests
+            .Include(g => g.GuestBookings)
+            .FirstOrDefaultAsync(g => g.GuestId == guestId);
 
         if (guest == null)
         {
             return NotFound();
         }
 
-        return guest;
+        // Map entity to DTO
+        return new GuestDto
+        {
+            GuestId = guest.GuestId,
+            FirstName = guest.FirstName,
+            LastName = guest.LastName,
+            Email = guest.Email,
+            Phone = guest.Phone,
+            IsAnonymised = guest.IsAnonymised,
+            Bookings = guest.GuestBookings?.Select(b => new GuestBookingDto
+            {
+                EventId = b.EventId,
+                GuestId = b.GuestId,
+                IsAttending = b.IsAttending
+            }).ToList() ?? new()
+        };
     }
-
 
     [HttpPut("{guestId:int}")]
     public async Task<IActionResult> PutGuest(int guestId, Guest guest)
@@ -68,14 +104,21 @@ public class GuestsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Guest>> PostGuest(Guest guest)
+    public async Task<ActionResult<GuestDto>> PostGuest(Guest guest)
     {
         _context.Guests.Add(guest);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetGuest), new { id = guest.GuestId }, guest);
+        return CreatedAtAction(nameof(GetGuest), new { guestId = guest.GuestId }, new GuestDto
+        {
+            GuestId = guest.GuestId,
+            FirstName = guest.FirstName,
+            LastName = guest.LastName,
+            Email = guest.Email,
+            Phone = guest.Phone,
+            IsAnonymised = guest.IsAnonymised
+        });
     }
-
 
     [HttpDelete("{guestId:int}")]
     public async Task<IActionResult> DeleteGuest(int guestId)

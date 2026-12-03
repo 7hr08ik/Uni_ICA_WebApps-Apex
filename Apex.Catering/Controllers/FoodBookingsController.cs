@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
+using Apex.Catering.Dtos;
 
 // Add :int as workaround for issue with read write
 
@@ -19,14 +20,22 @@ public class FoodBookingsController : ControllerBase
 
     // GET: api/FoodBooking
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<FoodBooking>>> GetFoodBooking()
+    public async Task<ActionResult<IEnumerable<FoodBookingDto>>> GetFoodBooking()
     {
-        return await _context.FoodBookings.ToListAsync();
+        // Map entities to DTOs
+        var bookings = await _context.FoodBookings.ToListAsync();
+        return bookings.Select(b => new FoodBookingDto
+        {
+            FoodBookingId = b.FoodBookingId,
+            ClientReferenceId = b.ClientReferenceId,
+            NumberOfGuests = b.NumberOfGuests,
+            MenuId = b.MenuId
+        });
     }
 
     // GET: api/FoodBooking/5
     [HttpGet("{foodbookingid:int}")]
-    public async Task<ActionResult<FoodBooking>> GetFoodBooking(int foodbookingid)
+    public async Task<ActionResult<FoodBookingDto>> GetFoodBooking(int foodbookingid)
     {
         var foodbooking = await _context.FoodBookings.FindAsync(foodbookingid);
 
@@ -35,19 +44,32 @@ public class FoodBookingsController : ControllerBase
             return NotFound();
         }
 
-        return foodbooking;
+        // Map entity to DTO
+        return new FoodBookingDto
+        {
+            FoodBookingId = foodbooking.FoodBookingId,
+            ClientReferenceId = foodbooking.ClientReferenceId,
+            NumberOfGuests = foodbooking.NumberOfGuests,
+            MenuId = foodbooking.MenuId
+        };
     }
 
     // POST: api/FoodBooking
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<FoodBooking>> PostFoodBooking(FoodBooking foodbooking)
+    public async Task<ActionResult<FoodBookingDto>> PostFoodBooking(FoodBooking foodbooking)
     {
         _context.FoodBookings.Add(foodbooking);
         await _context.SaveChangesAsync();
 
         // Returns FoodBooking as confirmation
-        return CreatedAtAction("GetFoodBooking", new { foodbookingid = foodbooking.FoodBookingId }, foodbooking);
+        return CreatedAtAction("GetFoodBooking", new { foodbookingid = foodbooking.FoodBookingId }, new FoodBookingDto
+        {
+            FoodBookingId = foodbooking.FoodBookingId,
+            ClientReferenceId = foodbooking.ClientReferenceId,
+            NumberOfGuests = foodbooking.NumberOfGuests,
+            MenuId = foodbooking.MenuId
+        });
     }
 
     // PUT: api/FoodBooking/5
@@ -78,9 +100,14 @@ public class FoodBookingsController : ControllerBase
             }
         }
 
-        //return NoContent();
         // Returns FoodBooking as confirmation
-        return CreatedAtAction("GetFoodBooking", new { foodbookingid = foodbooking.FoodBookingId }, foodbooking);
+        return CreatedAtAction("GetFoodBooking", new { foodbookingid = foodbooking.FoodBookingId }, new FoodBookingDto
+        {
+            FoodBookingId = foodbooking.FoodBookingId,
+            ClientReferenceId = foodbooking.ClientReferenceId,
+            NumberOfGuests = foodbooking.NumberOfGuests,
+            MenuId = foodbooking.MenuId
+        });
     }
 
     // DELETE: api/FoodBooking/5

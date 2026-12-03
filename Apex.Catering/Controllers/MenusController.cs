@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
+using Apex.Catering.Dtos;
 
 // Add :int as workaround for issue with read write
 
@@ -20,23 +21,53 @@ public class MenusController : ControllerBase
 
     // GET: api/Menu
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Menu>>> GetMenu()
+    public async Task<ActionResult<IEnumerable<MenuDto>>> GetMenu()
     {
-        return await _context.Menus.ToListAsync();
+        // Map entities to DTOs
+        var menus = await _context.Menus
+            .Include(m => m.MenuFoodItems).ThenInclude(mfi => mfi.FoodItem)
+            .ToListAsync();
+
+        return menus.Select(m => new MenuDto
+        {
+            MenuId = m.MenuId,
+            MenuName = m.MenuName,
+            Items = m.MenuFoodItems?.Where(mfi => mfi.FoodItem != null)
+                .Select(mfi => new FoodItemDto
+                {
+                    FoodItemId = mfi.FoodItem!.FoodItemId,
+                    Description = mfi.FoodItem.Description,
+                    UnitPrice = mfi.FoodItem.UnitPrice
+                }).ToList() ?? new()
+        });
     }
 
     // GET: api/Menu/5
     [HttpGet("{menuid:int}")]
-    public async Task<ActionResult<Menu>> GetMenu(int menuid)
+    public async Task<ActionResult<MenuDto>> GetMenu(int menuid)
     {
-        var menu = await _context.Menus.FindAsync(menuid);
+        var menu = await _context.Menus
+            .Include(m => m.MenuFoodItems).ThenInclude(mfi => mfi.FoodItem)
+            .FirstOrDefaultAsync(m => m.MenuId == menuid);
 
         if (menu == null)
         {
             return NotFound();
         }
 
-        return menu;
+        // Map entity to DTO
+        return new MenuDto
+        {
+            MenuId = menu.MenuId,
+            MenuName = menu.MenuName,
+            Items = menu.MenuFoodItems?.Where(mfi => mfi.FoodItem != null)
+                .Select(mfi => new FoodItemDto
+                {
+                    FoodItemId = mfi.FoodItem!.FoodItemId,
+                    Description = mfi.FoodItem.Description,
+                    UnitPrice = mfi.FoodItem.UnitPrice
+                }).ToList() ?? new()
+        };
     }
 
     // PUT: api/Menu/5
@@ -73,12 +104,16 @@ public class MenusController : ControllerBase
     // POST: api/Menu
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<Menu>> PostMenu(Menu menu)
+    public async Task<ActionResult<MenuDto>> PostMenu(Menu menu)
     {
         _context.Menus.Add(menu);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetMenu", new { menuid = menu.MenuId }, menu);
+        return CreatedAtAction("GetMenu", new { menuid = menu.MenuId }, new MenuDto
+        {
+            MenuId = menu.MenuId,
+            MenuName = menu.MenuName
+        });
     }
 
     // DELETE: api/Menu/5

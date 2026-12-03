@@ -1,4 +1,5 @@
 using Apex.Events.Data;
+using Apex.Events.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,26 +18,75 @@ public class StaffController : ControllerBase
 
     public StaffController(EventsDbContext context)
     {
-        _context = context;// DI system injects TrainersDbContext (context) 
+        _context = context;// DI system injects EventsDbContext (context)
                            //    is copied to a local variable
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Staff>>> GetStaff()
+    public async Task<ActionResult<IEnumerable<StaffDto>>> GetStaff()
     {
-        return await _context.Staff.ToListAsync();
+        // Map entities to DTOs
+        var staff = await _context.Staff
+            .Include(s => s.Staffings).ThenInclude(st => st.Event)
+            .ToListAsync();
+
+        return staff.Select(s => new StaffDto
+        {
+            StaffId = s.StaffId,
+            FirstName = s.FirstName,
+            LastName = s.LastName,
+            Email = s.Email,
+            Phone = s.Phone,
+            Role = s.Role,
+            IsFirstAider = s.IsFirstAider,
+            UpcomingEvents = s.Staffings?.Where(st => st.Event != null && st.Event.EventDate >= DateTime.Today && !st.Event.IsCancelled)
+                .Select(st => new EventDto
+                {
+                    EventId = st.Event!.EventId,
+                    Title = st.Event.Title,
+                    EventDate = st.Event.EventDate,
+                    EventTypeId = st.Event.EventTypeId,
+                    VenueCode = st.Event.VenueCode,
+                    ReservationReference = st.Event.ReservationReference,
+                    IsCancelled = st.Event.IsCancelled
+                }).ToList() ?? new()
+        });
     }
+
     [HttpGet("{staffId:int}")]
-    public async Task<ActionResult<Staff>> GetStaff(int staffId)
+    public async Task<ActionResult<StaffDto>> GetStaff(int staffId)
     {
-        var staff = await _context.Staff.FindAsync(staffId);
+        var staff = await _context.Staff
+            .Include(s => s.Staffings).ThenInclude(st => st.Event)
+            .FirstOrDefaultAsync(s => s.StaffId == staffId);
 
         if (staff == null)
         {
             return NotFound();
         }
 
-        return staff;
+        // Map entity to DTO
+        return new StaffDto
+        {
+            StaffId = staff.StaffId,
+            FirstName = staff.FirstName,
+            LastName = staff.LastName,
+            Email = staff.Email,
+            Phone = staff.Phone,
+            Role = staff.Role,
+            IsFirstAider = staff.IsFirstAider,
+            UpcomingEvents = staff.Staffings?.Where(st => st.Event != null && st.Event.EventDate >= DateTime.Today && !st.Event.IsCancelled)
+                .Select(st => new EventDto
+                {
+                    EventId = st.Event!.EventId,
+                    Title = st.Event.Title,
+                    EventDate = st.Event.EventDate,
+                    EventTypeId = st.Event.EventTypeId,
+                    VenueCode = st.Event.VenueCode,
+                    ReservationReference = st.Event.ReservationReference,
+                    IsCancelled = st.Event.IsCancelled
+                }).ToList() ?? new()
+        };
     }
 
     [HttpPut("{staffId:int}")]
@@ -67,14 +117,22 @@ public class StaffController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Staff>> PostStaff(Staff staff)
+    public async Task<ActionResult<StaffDto>> PostStaff(Staff staff)
     {
         _context.Staff.Add(staff);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetStaff), new { id = staff.StaffId }, staff);
+        return CreatedAtAction(nameof(GetStaff), new { staffId = staff.StaffId }, new StaffDto
+        {
+            StaffId = staff.StaffId,
+            FirstName = staff.FirstName,
+            LastName = staff.LastName,
+            Email = staff.Email,
+            Phone = staff.Phone,
+            Role = staff.Role,
+            IsFirstAider = staff.IsFirstAider
+        });
     }
-
 
     [HttpDelete("{staffId:int}")]
     public async Task<IActionResult> DeleteStaff(int staffId)

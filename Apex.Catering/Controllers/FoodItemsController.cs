@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
+using Apex.Catering.Dtos;
 
 // Add :int as workaround for issue with read write
 
@@ -19,14 +20,21 @@ public class FoodItemsController : ControllerBase
 
     // GET: api/FoodItem
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<FoodItem>>> GetFoodItem()
+    public async Task<ActionResult<IEnumerable<FoodItemDto>>> GetFoodItem()
     {
-        return await _context.FoodItems.ToListAsync();
+        // Map entities to DTOs
+        var items = await _context.FoodItems.ToListAsync();
+        return items.Select(i => new FoodItemDto
+        {
+            FoodItemId = i.FoodItemId,
+            Description = i.Description,
+            UnitPrice = i.UnitPrice
+        });
     }
 
     // GET: api/FoodItem/5
     [HttpGet("{fooditemid:int}")]
-    public async Task<ActionResult<FoodItem>> GetFoodItem(int fooditemid)
+    public async Task<ActionResult<FoodItemDto>> GetFoodItem(int fooditemid)
     {
         var fooditem = await _context.FoodItems.FindAsync(fooditemid);
 
@@ -35,7 +43,13 @@ public class FoodItemsController : ControllerBase
             return NotFound();
         }
 
-        return fooditem;
+        // Map entity to DTO
+        return new FoodItemDto
+        {
+            FoodItemId = fooditem.FoodItemId,
+            Description = fooditem.Description,
+            UnitPrice = fooditem.UnitPrice
+        };
     }
 
     // PUT: api/FoodItem/5
@@ -72,12 +86,17 @@ public class FoodItemsController : ControllerBase
     // POST: api/FoodItem
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<FoodItem>> PostFoodItem(FoodItem fooditem)
+    public async Task<ActionResult<FoodItemDto>> PostFoodItem(FoodItem fooditem)
     {
         _context.FoodItems.Add(fooditem);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetFoodItem", new { fooditemid = fooditem.FoodItemId }, fooditem);
+        return CreatedAtAction("GetFoodItem", new { fooditemid = fooditem.FoodItemId }, new FoodItemDto
+        {
+            FoodItemId = fooditem.FoodItemId,
+            Description = fooditem.Description,
+            UnitPrice = fooditem.UnitPrice
+        });
     }
 
     // DELETE: api/FoodItem/5
