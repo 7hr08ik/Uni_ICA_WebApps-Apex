@@ -27,6 +27,10 @@ dotnet run --project Apex.Events
 Set `Apex.Events` as the startup project in Visual Studio, or run several at
 once with `dotnet sln list` + `dotnet run` per project.
 
+## Decisions
+
+- Staff soft-delete*: staff members are marked `IsUnavailable = true` on delete rather than removed, so their record and staffing history are kept for HR purposes. Cancelled staff are excluded from API responses.
+
 ## Development notes & alternatives
 
 Had trouble at first with the controllers. After realising the issue came from not generating the
