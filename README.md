@@ -29,7 +29,7 @@ once with `dotnet sln list` + `dotnet run` per project.
 
 ## Decisions
 
-- Staff soft-delete*: staff members are marked `IsUnavailable = true` on delete rather than removed, so their record and staffing history are kept for HR purposes. Cancelled staff are excluded from API responses.
+- Staff soft-delete*: staff members are marked `IsUnavailable = true` on delete rather than removed, useful for staff holiday, and HR purposes. Cancelled staff are excluded from API responses.
 
 ## Development notes & alternatives
 
