@@ -20,6 +20,7 @@ namespace Apex.Events.Data
         public string? Phone { get; set; }
         public required string Role { get; set; }
         public bool IsFirstAider { get; set; }
+        public bool IsUnavailable { get; set; } // True when staff are on holiday or have left the company
 
         // Add relationship to Staffing - (One to many)
         // List on the PK side of the relationship

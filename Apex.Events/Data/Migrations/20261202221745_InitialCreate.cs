@@ -57,7 +57,8 @@ namespace Apex.Events.Data.Migrations
                     Email = table.Column<string>(type: "TEXT", maxLength: 50, nullable: true),
                     Phone = table.Column<string>(type: "TEXT", maxLength: 15, nullable: true),
                     Role = table.Column<string>(type: "TEXT", nullable: false),
-                    IsFirstAider = table.Column<bool>(type: "INTEGER", nullable: false)
+                    IsFirstAider = table.Column<bool>(type: "INTEGER", nullable: false),
+                    IsUnavailable = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {

@@ -27,6 +27,7 @@ public class StaffController : ControllerBase
     {
         // Map entities to DTOs
         var staff = await _context.Staff
+            .Where(s => !s.IsUnavailable)
             .Include(s => s.Staffings).ThenInclude(st => st.Event)
             .ToListAsync();
 
@@ -58,7 +59,7 @@ public class StaffController : ControllerBase
     {
         var staff = await _context.Staff
             .Include(s => s.Staffings).ThenInclude(st => st.Event)
-            .FirstOrDefaultAsync(s => s.StaffId == staffId);
+            .FirstOrDefaultAsync(s => s.StaffId == staffId && !s.IsUnavailable);
 
         if (staff == null)
         {
@@ -138,12 +139,14 @@ public class StaffController : ControllerBase
     public async Task<IActionResult> DeleteStaff(int staffId)
     {
         var staff = await _context.Staff.FindAsync(staffId);
-        if (staff == null)
+        if (staff == null || staff.IsUnavailable)
         {
             return NotFound();
         }
 
-        _context.Staff.Remove(staff);
+        // Soft delete: mark the staff member as cancelled instead of removing them,
+        // keeping their record (and staffing history) for HR purposes
+        staff.IsUnavailable = true;
         await _context.SaveChangesAsync();
 
         return NoContent();
@@ -151,6 +154,6 @@ public class StaffController : ControllerBase
 
     private bool StaffExists(int staffId)
     {
-        return _context.Staff.Any(e => e.StaffId == staffId);
+        return _context.Staff.Any(e => e.StaffId == staffId && !e.IsUnavailable);
     }
 }

@@ -117,6 +117,9 @@ namespace Apex.Events.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsUnavailable")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("IsFirstAider")
                         .HasColumnType("INTEGER");
 
