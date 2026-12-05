@@ -14,10 +14,10 @@ public class IndexModel : PageModel
         _context = context;
     }
 
-    public IList<Menu> Menus { get; set; } = default!;
+    public IList<Menu> Menu { get; set; } = default!;
 
     public async Task OnGetAsync()
     {
-        Menus = await _context.Menus.ToListAsync();
+        Menu = await _context.Menus.ToListAsync();
     }
 }

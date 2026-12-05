@@ -21,6 +21,8 @@ builder.Services.AddDbContext<MenuDbContext>();
 // Add the DbInitializer as a scoped service
 builder.Services.AddScoped<DbTestDataInitializer>();
 
+builder.Services.AddRazorPages();
+
 // This variable MUST stay here. Needs to be AFTER builder services
 var app = builder.Build();
 

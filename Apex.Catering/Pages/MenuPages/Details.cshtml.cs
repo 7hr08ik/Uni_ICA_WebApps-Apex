@@ -8,7 +8,6 @@ namespace Apex.Catering.Pages.MenuPages;
 public class DetailsModel : PageModel
 {
     private readonly MenuDbContext _context;
-
     public DetailsModel(MenuDbContext context)
     {
         _context = context;
