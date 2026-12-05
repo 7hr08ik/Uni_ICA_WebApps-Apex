@@ -1,10 +1,22 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Events - Home";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Apex</h1>
+    <p>Event management intranet — pick a section to begin.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <h3>Events</h3>
+            <p>Manage events, guests and staff.</p>
+            <a class="btn btn-primary" asp-page="/EventPages/Index">Events</a>
+            <a class="btn btn-outline-secondary" asp-page="/GuestPages/Index">Guests</a>
+            <a class="btn btn-outline-secondary" asp-page="/StaffPages/Index">Staff</a>
+        </div>
+    </div>
 </div>

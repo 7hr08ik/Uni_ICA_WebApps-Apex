@@ -38,9 +38,9 @@
                 @Html.DisplayFor(model => item.MenuFoodItems)
             </td>
             <td>
-                <a asp-page="./Edit" asp-route-id="@item.MenuId">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.MenuId">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.MenuId">Delete</a>
+                <a asp-page="./Edit" asp-route-menuid="@item.MenuId">Edit</a> |
+                <a asp-page="./Details" asp-route-menuid="@item.MenuId">Details</a> |
+                <a asp-page="./Delete" asp-route-menuid="@item.MenuId">Delete</a>
             </td>
         </tr>
 }

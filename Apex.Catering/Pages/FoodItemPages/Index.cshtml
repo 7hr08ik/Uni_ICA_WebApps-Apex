@@ -24,9 +24,9 @@
             <td>@Html.DisplayFor(model => item.Description)</td>
             <td>@Html.DisplayFor(model => item.UnitPrice)</td>
             <td>
-                <a asp-page="./Edit" asp-route-id="@item.FoodItemId">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.FoodItemId">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.FoodItemId">Delete</a>
+                <a asp-page="./Edit" asp-route-fooditemid="@item.FoodItemId">Edit</a> |
+                <a asp-page="./Details" asp-route-fooditemid="@item.FoodItemId">Details</a> |
+                <a asp-page="./Delete" asp-route-fooditemid="@item.FoodItemId">Delete</a>
             </td>
         </tr>
 }

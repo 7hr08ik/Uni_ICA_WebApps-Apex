@@ -7,6 +7,8 @@
 
 <h1>Index</h1>
 
+<p><a asp-page="/Index">Home</a></p>
+
 <p>
     <a asp-page="Create">Create New</a>
 </p>
@@ -30,9 +32,9 @@
             <td>@Html.DisplayFor(model => item.Phone)</td>
             <td>@Html.DisplayFor(model => item.IsAnonymised)</td>
             <td>
-                <a asp-page="./Edit" asp-route-id="@item.GuestId">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.GuestId">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.GuestId">Delete</a>
+                <a asp-page="./Edit" asp-route-guestid="@item.GuestId">Edit</a> |
+                <a asp-page="./Details" asp-route-guestid="@item.GuestId">Details</a> |
+                <a asp-page="./Delete" asp-route-guestid="@item.GuestId">Delete</a>
             </td>
         </tr>
 }
