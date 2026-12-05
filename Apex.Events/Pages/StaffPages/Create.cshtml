@@ -1,0 +1,69 @@
+@page
+@model Apex.Events.Pages.StaffPages.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Staff</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Staff.FirstName" class="control-label"></label>
+                <input asp-for="Staff.FirstName" class="form-control" />
+                <span asp-validation-for="Staff.FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Staff.LastName" class="control-label"></label>
+                <input asp-for="Staff.LastName" class="form-control" />
+                <span asp-validation-for="Staff.LastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Staff.Email" class="control-label"></label>
+                <input asp-for="Staff.Email" class="form-control" />
+                <span asp-validation-for="Staff.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Staff.Phone" class="control-label"></label>
+                <input asp-for="Staff.Phone" class="form-control" />
+                <span asp-validation-for="Staff.Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Staff.Role" class="control-label"></label>
+                <input asp-for="Staff.Role" class="form-control" />
+                <span asp-validation-for="Staff.Role" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Staff.IsFirstAider" class="control-label"></label>
+                <input asp-for="Staff.IsFirstAider" class="form-check-input" />
+                <span asp-validation-for="Staff.IsFirstAider" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Staff.IsUnavailable" class="control-label"></label>
+                <input asp-for="Staff.IsUnavailable" class="form-check-input" />
+                <span asp-validation-for="Staff.IsUnavailable" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Staff.Staffings" class="control-label"></label>
+                <input asp-for="Staff.Staffings" class="form-control" />
+                <span asp-validation-for="Staff.Staffings" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

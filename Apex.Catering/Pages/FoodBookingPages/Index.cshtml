@@ -1,0 +1,38 @@
+@page
+@model Apex.Catering.Pages.FoodBookingPages.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.FoodBookings[0].FoodBookingId)</th>
+            <th>@Html.DisplayNameFor(model => model.FoodBookings[0].ClientReferenceId)</th>
+            <th>@Html.DisplayNameFor(model => model.FoodBookings[0].NumberOfGuests)</th>
+            <th>@Html.DisplayNameFor(model => model.FoodBookings[0].MenuId)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.FoodBookings) {
+        <tr>
+            <td>@Html.DisplayFor(model => item.FoodBookingId)</td>
+            <td>@Html.DisplayFor(model => item.ClientReferenceId)</td>
+            <td>@Html.DisplayFor(model => item.NumberOfGuests)</td>
+            <td>@Html.DisplayFor(model => item.MenuId)</td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.FoodBookingId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.FoodBookingId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.FoodBookingId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

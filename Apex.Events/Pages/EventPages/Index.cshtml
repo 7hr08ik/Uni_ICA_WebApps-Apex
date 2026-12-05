@@ -1,0 +1,42 @@
+@page
+@model Apex.Events.Pages.EventPages.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Events[0].Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Events[0].EventDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Events[0].EventTypeId)</th>
+            <th>@Html.DisplayNameFor(model => model.Events[0].ReservationReference)</th>
+            <th>@Html.DisplayNameFor(model => model.Events[0].VenueCode)</th>
+            <th>@Html.DisplayNameFor(model => model.Events[0].IsCancelled)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Events) {
+        <tr>
+            <td>@Html.DisplayFor(model => item.Title)</td>
+            <td>@Html.DisplayFor(model => item.EventDate)</td>
+            <td>@Html.DisplayFor(model => item.EventTypeId)</td>
+            <td>@Html.DisplayFor(model => item.ReservationReference)</td>
+            <td>@Html.DisplayFor(model => item.VenueCode)</td>
+            <td>@Html.DisplayFor(model => item.IsCancelled)</td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.EventId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.EventId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.EventId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
