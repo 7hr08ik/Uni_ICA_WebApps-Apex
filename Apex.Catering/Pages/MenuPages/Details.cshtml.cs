@@ -22,7 +22,11 @@ public class DetailsModel : PageModel
             return NotFound();
         }
 
-        var menu = await _context.Menus.FirstOrDefaultAsync(m => m.MenuId == menuid);
+        var menu = await _context.Menus
+            .Include(m => m.MenuFoodItems)
+                .ThenInclude(mfi => mfi.FoodItem)
+            .Include(m => m.FoodBookings)
+            .FirstOrDefaultAsync(m => m.MenuId == menuid);
         if (menu is null)
         {
             return NotFound();

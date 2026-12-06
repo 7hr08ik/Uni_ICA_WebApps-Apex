@@ -1,4 +1,5 @@
 @page
+@using Apex.Catering.Data
 @model Apex.Catering.Pages.MenuPages.DetailsModel
 
 @{
@@ -11,26 +12,55 @@
     <h4>Menu</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Menu.MenuName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Menu.MenuName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Menu.FoodBookings)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Menu.FoodBookings)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Menu.MenuFoodItems)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Menu.MenuFoodItems)
-        </dd>
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Menu.MenuName)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Menu.MenuName)</dd>
     </dl>
 </div>
+
+<div>
+    <h4>Food Items</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Unit Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var mfi in Model.Menu.MenuFoodItems ?? new List<MenuFoodItem>())
+            {
+                <tr>
+                    <td>@mfi.FoodItem?.Description</td>
+                    <td>@mfi.FoodItem?.UnitPrice</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <h4>Food Bookings</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Food Booking Id</th>
+                <th>Client Reference Id</th>
+                <th>Number of Guests</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var fb in Model.Menu.FoodBookings ?? new List<FoodBooking>())
+            {
+                <tr>
+                    <td>@fb.FoodBookingId</td>
+                    <td>@fb.ClientReferenceId</td>
+                    <td>@fb.NumberOfGuests</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
 <div>
     <a asp-page="./Edit" asp-route-menuid="@Model.Menu.MenuId">Edit</a> |
     <a asp-page="./Index">Back to List</a>
