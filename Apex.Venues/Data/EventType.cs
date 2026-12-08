@@ -16,9 +16,5 @@ namespace Apex.Venues.Data
         public string Title { get; set; } = string.Empty;
 
         public List<Suitability>? SuitableVenues { get; set; }
-
-        // Add relationship to Event - (One to many)
-        // List on the PK side of the relationship
-        //public List<EventId>? Events { get; set; } = new();
     }
 }

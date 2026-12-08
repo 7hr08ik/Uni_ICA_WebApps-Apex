@@ -1,12 +1,10 @@
 using Apex.Venues.Data;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddRazorPages();
 builder.Services.AddOpenApi();
 
 // Register database context with the framework
@@ -32,7 +30,6 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 app.MapControllers();
-app.MapRazorPages(); // Add razor pages to the load order
 
 app.Run();
 
@@ -43,10 +40,6 @@ static void AddTestData(IHost app)
     using (var scope = app.Services.CreateScope())
     {
         var services = scope.ServiceProvider;
-
-        // Apply migrations before the database.
-        var context = services.GetRequiredService<VenuesDbContext>();
-        context.Database.Migrate();
 
         // Get the DbTestDataInitializer service 
         var initializer = services.GetRequiredService<DbTestDataInitializer>();
