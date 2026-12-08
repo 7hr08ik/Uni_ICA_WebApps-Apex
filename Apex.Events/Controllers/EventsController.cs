@@ -75,7 +75,8 @@ public class EventsController : ControllerBase
                 Email = s.Staff?.Email,
                 Phone = s.Staff?.Phone,
                 Role = s.Staff?.Role ?? string.Empty,
-                IsFirstAider = s.Staff?.IsFirstAider ?? false
+                IsFirstAider = s.Staff?.IsFirstAider ?? false,
+                IsUnavailable = s.Staff?.IsUnavailable ?? false
             }).ToList() ?? new(),
             Guests = @event.GuestBookings?.Select(g => new GuestDto
             {

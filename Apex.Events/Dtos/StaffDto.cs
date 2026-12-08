@@ -12,6 +12,7 @@ namespace Apex.Events.Dtos
         public string? Phone { get; set; }
         public string Role { get; set; } = string.Empty;
         public bool IsFirstAider { get; set; }
+        public bool IsUnavailable { get; set; }
 
         // Add relationship to Event - (One to many)
         // List on the PK side of the relationship

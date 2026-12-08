@@ -40,6 +40,7 @@ public class StaffController : ControllerBase
             Phone = s.Phone,
             Role = s.Role,
             IsFirstAider = s.IsFirstAider,
+            IsUnavailable = s.IsUnavailable,
             UpcomingEvents = s.Staffings?.Where(st => st.Event != null && st.Event.EventDate >= DateTime.Today && !st.Event.IsCancelled)
                 .Select(st => new EventDto
                 {
@@ -76,6 +77,7 @@ public class StaffController : ControllerBase
             Phone = staff.Phone,
             Role = staff.Role,
             IsFirstAider = staff.IsFirstAider,
+            IsUnavailable = staff.IsUnavailable,
             UpcomingEvents = staff.Staffings?.Where(st => st.Event != null && st.Event.EventDate >= DateTime.Today && !st.Event.IsCancelled)
                 .Select(st => new EventDto
                 {
@@ -131,7 +133,8 @@ public class StaffController : ControllerBase
             Email = staff.Email,
             Phone = staff.Phone,
             Role = staff.Role,
-            IsFirstAider = staff.IsFirstAider
+            IsFirstAider = staff.IsFirstAider,
+            IsUnavailable = staff.IsUnavailable
         });
     }
 
