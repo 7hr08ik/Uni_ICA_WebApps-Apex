@@ -24,6 +24,5 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Dtos\" />
-    <Folder Include="Pages\TempPages\" />
   </ItemGroup>
 </Project>
