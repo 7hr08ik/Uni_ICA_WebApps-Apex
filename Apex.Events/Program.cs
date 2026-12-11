@@ -13,6 +13,14 @@ builder.Services.AddScoped<DbTestDataInitializer>();
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddControllers();
+
+// HTTP clients for the Venues and Catering APIs
+var venuesBaseUrl = builder.Configuration["Services:VenuesApi"] ?? throw new InvalidOperationException("Services:VenuesApi not found.");
+var cateringBaseUrl = builder.Configuration["Services:CateringApi"] ?? throw new InvalidOperationException("Services:CateringApi not found.");
+builder.Services.AddHttpClient<Apex.Events.Services.VenuesService>(client => client.BaseAddress = new Uri(venuesBaseUrl));
+builder.Services.AddHttpClient<Apex.Events.Services.CateringService>(client => client.BaseAddress = new Uri(cateringBaseUrl));
+
+// Defaults
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
