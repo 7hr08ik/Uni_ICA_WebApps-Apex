@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Apex.Catering.Data
+﻿namespace Apex.Catering.Data
 {
     /// <summary>
     /// Represents the association between a menu and a food item.

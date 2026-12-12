@@ -7,10 +7,10 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Apex.Catering.Data.Migrations
+namespace Apex.Catering.Migrations
 {
     [DbContext(typeof(MenuDbContext))]
-    [Migration("20261126124614_InitialCreate")]
+    [Migration("20261212175700_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -58,26 +58,6 @@ namespace Apex.Catering.Data.Migrations
                     b.HasKey("FoodItemId");
 
                     b.ToTable("FoodItems");
-
-                    b.HasData(
-                        new
-                        {
-                            FoodItemId = 1,
-                            Description = "Chicken Curry",
-                            UnitPrice = 5.99f
-                        },
-                        new
-                        {
-                            FoodItemId = 2,
-                            Description = "Beef Stew",
-                            UnitPrice = 6.99f
-                        },
-                        new
-                        {
-                            FoodItemId = 3,
-                            Description = "Vegetable Stir Fry",
-                            UnitPrice = 4.99f
-                        });
                 });
 
             modelBuilder.Entity("Apex.Catering.Data.Menu", b =>

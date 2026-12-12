@@ -1,0 +1,63 @@
+@page
+@model Apex.Events.Pages.VenuePages.IndexModel
+
+@{
+    ViewData["Title"] = "Available Venues";
+}
+
+<h1>Available Venues</h1>
+
+<p><a asp-page="/Index">Home</a></p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label class="form-label">Event type</label>
+        <select name="EventTypeId" class="form-control">
+            <option value="">-- Select event type --</option>
+            @foreach (var t in Model.EventTypes)
+            {
+                <option value="@t.Id" selected="@(Model.EventTypeId == t.Id)">@t.Title</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">From</label>
+        <input type="date" name="BeginDate" class="form-control" value="@Model.BeginDate?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">To</label>
+        <input type="date" name="EndDate" class="form-control" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-3 d-flex align-end">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+@if (Model.VenueError != null)
+{
+    <div class="alert alert-warning">@Model.VenueError</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Capacity</th>
+            <th>Date</th>
+            <th>Cost per hour</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model.AvailableVenues)
+        {
+            <tr>
+                <td>@v.Code</td>
+                <td>@v.Name</td>
+                <td>@v.Capacity</td>
+                <td>@v.Date.ToString("yyyy-MM-dd")</td>
+                <td>@v.CostPerHour</td>
+            </tr>
+        }
+    </tbody>
+</table>

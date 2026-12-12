@@ -33,7 +33,20 @@ public class VenuesService
         }
     }
 
-    // Get all venues from the API
+    // Get venue codes from the API
+    public async Task<List<Venues.Dtos.VenueDto>?> GetVenuesAsync()
+    {
+        try
+        {
+            return await _httpClient.GetFromJsonAsync<List<Venues.Dtos.VenueDto>>("api/Venues");
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+    }
+
+    // Get available venues from the API
     public async Task<List<AvailabilityDto>?> GetAvailabilityAsync(string eventType, DateTime beginDate, DateTime? endDate = null)
     {
         try
@@ -65,7 +78,7 @@ public class VenuesService
     }
 
     // Create a new reservation by sending a POST request to the API
-    public async Task<ReservationGetDto?> CreateReservationAsync(ReservationPostDto reservation)
+    public async Task<ReservationGetDto?> CreateReservationAsync(Apex.Events.Dtos.ReservationPostDto reservation)
     {
         try
         {

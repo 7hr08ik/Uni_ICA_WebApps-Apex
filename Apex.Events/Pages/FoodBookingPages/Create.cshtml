@@ -1,0 +1,51 @@
+@page
+@model Apex.Events.Pages.FoodBookingPages.CreateModel
+
+@{
+    ViewData["Title"] = "Create Food Booking";
+}
+
+<h1>Create Food Booking</h1>
+
+<p><a asp-page="/Index">Home</a></p>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    @if (Model.CateringError != null)
+    {
+        <div class="alert alert-warning">@Model.CateringError</div>
+    }
+    <div class="form-group">
+        <label asp-for="FoodBooking.ClientReferenceId" class="control-label"></label>
+        <input asp-for="FoodBooking.ClientReferenceId" class="form-control" type="number" />
+        <span asp-validation-for="FoodBooking.ClientReferenceId" class="text-danger"></span>
+        <small class="text-muted">Normally the EventId.</small>
+    </div>
+    <div class="form-group">
+        <label asp-for="FoodBooking.NumberOfGuests" class="control-label"></label>
+        <input asp-for="FoodBooking.NumberOfGuests" class="form-control" type="number" />
+        <span asp-validation-for="FoodBooking.NumberOfGuests" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FoodBooking.MenuId" class="control-label"></label>
+        <select asp-for="FoodBooking.MenuId" class="form-control">
+            <option value="">-- Select menu --</option>
+            @foreach (var m in Model.Menus)
+            {
+                <option value="@m.MenuId">@m.MenuName</option>
+            }
+        </select>
+        <span asp-validation-for="FoodBooking.MenuId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Create" class="btn btn-primary" />
+    </div>
+</form>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

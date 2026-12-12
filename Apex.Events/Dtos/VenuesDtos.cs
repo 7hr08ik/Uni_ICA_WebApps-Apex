@@ -37,14 +37,13 @@ namespace Apex.Events.Dtos
         public string Description { get; set; } = string.Empty;
         public int Capacity { get; set; }
     }
-}
+    /// <summary>Request body for creating a reservation (POST api/Reservations).</summary>
+    public class ReservationPostDto
+    {
+        [Required]
+        public DateTime EventDate { get; set; }
 
-/// <summary>Request body for creating a reservation (POST api/Reservations).</summary>
-public class ReservationPostDto
-{
-    [Required]
-    public DateTime EventDate { get; set; }
-
-    [Required, MinLength(5), MaxLength(5)]
-    public string VenueCode { get; set; } = string.Empty;
+        [Required, MinLength(5), MaxLength(5)]
+        public string VenueCode { get; set; } = string.Empty;
+    }
 }

@@ -1,12 +1,11 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
 using Apex.Catering.Dtos;
-
-// Add :int as workaround for issue with read write
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 /// <summary>
 /// Provides API endpoints for managing food items.
+/// Added :int as workaround for issue with read write. 
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]

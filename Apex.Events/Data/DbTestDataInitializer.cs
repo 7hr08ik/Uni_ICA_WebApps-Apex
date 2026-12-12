@@ -1,4 +1,4 @@
-﻿namespace Apex.Events.Data
+namespace Apex.Events.Data
 {
     /// <summary>
     /// Initializes the events database with test data.
@@ -16,8 +16,6 @@
 
         public void Initialize()
         {
-            _context.Database.EnsureCreated();
-
             if (_context.Events.Any())
             {
                 return;
@@ -25,16 +23,16 @@
 
             var events = new List<Event>
             {
-                new Event { EventId = 1, Title = "Hawthorne & Ellis Wedding", EventDate = DateTime.Today.AddDays(14), EventTypeId = "WED", ReservationReference = "RSV-2026-0001", VenueCode = "CRK", IsCancelled = false },
-                new Event { EventId = 2, Title = "Northern Lights Conference", EventDate = DateTime.Today.AddDays(21), EventTypeId = "CON", ReservationReference = "RSV-2026-0002", VenueCode = "TND", IsCancelled = false },
-                new Event { EventId = 3, Title = "Summer Sounds Festival", EventDate = DateTime.Today.AddDays(35), EventTypeId = "CON", ReservationReference = "RSV-2026-0003", VenueCode = "FDL", IsCancelled = false },
-                new Event { EventId = 4, Title = "Mia's 30th Birthday", EventDate = DateTime.Today.AddDays(42), EventTypeId = "PTY", ReservationReference = "RSV-2026-0004", VenueCode = "CRK", IsCancelled = false },
-                new Event { EventId = 5, Title = "Apex Partners Breakfast", EventDate = DateTime.Today.AddDays(49), EventTypeId = "MET", ReservationReference = "RSV-2026-0005", VenueCode = "TND", IsCancelled = false },
-                new Event { EventId = 6, Title = "Autumn Charity Gala", EventDate = DateTime.Today.AddDays(63), EventTypeId = "PTY", ReservationReference = "RSV-2026-0006", VenueCode = "CRK", IsCancelled = false },
-                new Event { EventId = 7, Title = "Winter Makers Market", EventDate = DateTime.Today.AddDays(77), EventTypeId = "CON", ReservationReference = "RSV-2026-0007", VenueCode = "FDL", IsCancelled = false },
-                new Event { EventId = 8, Title = "Harper Family Reunion", EventDate = DateTime.Today.AddDays(91), EventTypeId = "PTY", ReservationReference = "RSV-2026-0008", VenueCode = "CRK", IsCancelled = false },
-                new Event { EventId = 9, Title = "Tech Leaders Summit", EventDate = DateTime.Today.AddDays(105), EventTypeId = "CON", ReservationReference = "RSV-2026-0009", VenueCode = "TND", IsCancelled = false },
-                new Event { EventId = 10, Title = "Christmas Craft Workshop", EventDate = DateTime.Today.AddDays(119), EventTypeId = "CON", ReservationReference = "RSV-2026-0010", VenueCode = "FDL", IsCancelled = false }
+                new Event { EventId = 1, Title = "Hawthorne & Ellis Wedding", EventDate = new DateTime(2027, 2, 18), EventTypeId = "WED", ReservationReference = "CRKHL20270218", VenueCode = "CRKHL", IsCancelled = false },
+                new Event { EventId = 2, Title = "Northern Lights Conference", EventDate = new DateTime(2027, 2, 17), EventTypeId = "CON", ReservationReference = "TNDMR20270217", VenueCode = "TNDMR", IsCancelled = false },
+                new Event { EventId = 3, Title = "Summer Sounds Festival", EventDate = new DateTime(2027, 3, 1), EventTypeId = "CON", ReservationReference = "CRKHL20270301", VenueCode = "CRKHL", IsCancelled = false },
+                new Event { EventId = 4, Title = "Mia's 30th Birthday", EventDate = new DateTime(2027, 2, 12), EventTypeId = "PTY", ReservationReference = "FDLCK20270212", VenueCode = "FDLCK", IsCancelled = false },
+                new Event { EventId = 5, Title = "Apex Partners Breakfast", EventDate = new DateTime(2027, 2, 20), EventTypeId = "MET", ReservationReference = "TNDMR20270220", VenueCode = "TNDMR", IsCancelled = false },
+                new Event { EventId = 6, Title = "Autumn Charity Gala", EventDate = new DateTime(2027, 3, 13), EventTypeId = "PTY", ReservationReference = "FDLCK20270313", VenueCode = "FDLCK", IsCancelled = false },
+                new Event { EventId = 7, Title = "Winter Makers Market", EventDate = new DateTime(2027, 4, 8), EventTypeId = "CON", ReservationReference = "TNDMR20270408", VenueCode = "TNDMR", IsCancelled = false },
+                new Event { EventId = 8, Title = "Harper Family Reunion", EventDate = new DateTime(2027, 4, 12), EventTypeId = "PTY", ReservationReference = "FDLCK20270412", VenueCode = "FDLCK", IsCancelled = false },
+                new Event { EventId = 9, Title = "Tech Leaders Summit", EventDate = new DateTime(2027, 5, 6), EventTypeId = "CON", ReservationReference = "TNDMR20270506", VenueCode = "TNDMR", IsCancelled = false },
+                new Event { EventId = 10, Title = "Christmas Craft Workshop", EventDate = new DateTime(2027, 5, 11), EventTypeId = "WED", ReservationReference = "CRKHL20270511", VenueCode = "CRKHL", IsCancelled = false }
             };
             _context.Events.AddRange(events);
             _context.SaveChanges();

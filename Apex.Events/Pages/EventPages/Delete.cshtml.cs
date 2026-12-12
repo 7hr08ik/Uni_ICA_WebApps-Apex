@@ -2,16 +2,19 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Apex.Events.Data;
+using Apex.Events.Services;
 
 namespace Apex.Events.Pages.EventPages;
 
 public class DeleteModel : PageModel
 {
     private readonly EventsDbContext _context;
+    private readonly VenuesService _venuesService;
 
-    public DeleteModel(EventsDbContext context)
+    public DeleteModel(EventsDbContext context, VenuesService venuesService)
     {
         _context = context;
+        _venuesService = venuesService;
     }
 
     [BindProperty]
@@ -48,6 +51,13 @@ public class DeleteModel : PageModel
         if (ev != null)
         {
             Event = ev;
+
+            // Free the venue reservation via the Venues API.
+            if (!string.IsNullOrWhiteSpace(ev.ReservationReference))
+            {
+                await _venuesService.DeleteReservationAsync(ev.ReservationReference);
+            }
+
             _context.Events.Remove(Event);
             await _context.SaveChangesAsync();
         }

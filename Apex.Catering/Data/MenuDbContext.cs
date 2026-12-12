@@ -40,7 +40,7 @@ namespace Apex.Catering.Data
             base.OnModelCreating(builder);
 
             // Composite (Compound) key
-            builder.Entity< MenuFoodItem > ()
+            builder.Entity<MenuFoodItem>()
                 .HasKey(mfi => new { mfi.MenuId, mfi.FoodItemId });
 
             // Setup MenuFoodItem Relationship to Menu

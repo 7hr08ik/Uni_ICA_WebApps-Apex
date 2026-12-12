@@ -55,6 +55,10 @@ void AddTestData(IHost app)
     using (var scope = app.Services.CreateScope())
     {
         var services = scope.ServiceProvider;
+        // Create the SQLite database and apply all pending EF Core migrations
+        // before the initializer queries or inserts any data.
+        var context = services.GetRequiredService<EventsDbContext>();
+        context.Database.Migrate();
         // Get the DbTestDataInitializer service
         var initializer = services.GetRequiredService<DbTestDataInitializer>();
         // Run the initialization logic (Synchronous)

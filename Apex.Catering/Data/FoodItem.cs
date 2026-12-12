@@ -9,7 +9,7 @@ namespace Apex.Catering.Data
     {
         public int FoodItemId { get; set; }
         [MinLength(1), MaxLength(50)]
-        public string? Description { get; set; }
+        public string Description { get; set; } = string.Empty;
         public float UnitPrice { get; set; }
 
         // Add relationship to MenuFoodItem - (One to many)

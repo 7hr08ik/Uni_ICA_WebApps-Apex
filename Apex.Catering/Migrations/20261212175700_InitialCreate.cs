@@ -2,9 +2,7 @@
 
 #nullable disable
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
-
-namespace Apex.Catering.Data.Migrations
+namespace Apex.Catering.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration
@@ -82,16 +80,6 @@ namespace Apex.Catering.Data.Migrations
                         principalTable: "Menus",
                         principalColumn: "MenuId",
                         onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.InsertData(
-                table: "FoodItems",
-                columns: new[] { "FoodItemId", "Description", "UnitPrice" },
-                values: new object[,]
-                {
-                    { 1, "Chicken Curry", 5.99f },
-                    { 2, "Beef Stew", 6.99f },
-                    { 3, "Vegetable Stir Fry", 4.99f }
                 });
 
             migrationBuilder.CreateIndex(

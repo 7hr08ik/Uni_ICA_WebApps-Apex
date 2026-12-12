@@ -44,7 +44,8 @@ namespace Apex.Events.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("VenueCode")
-                        .HasMaxLength(3)
+                        .IsRequired()
+                        .HasMaxLength(5)
                         .HasColumnType("TEXT");
 
                     b.HasKey("EventId");
@@ -117,10 +118,10 @@ namespace Apex.Events.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsUnavailable")
+                    b.Property<bool>("IsFirstAider")
                         .HasColumnType("INTEGER");
 
-                    b.Property<bool>("IsFirstAider")
+                    b.Property<bool>("IsUnavailable")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("LastName")

@@ -21,7 +21,7 @@ namespace Apex.Events.Data.Migrations
                     EventDate = table.Column<DateTime>(type: "TEXT", nullable: false),
                     EventTypeId = table.Column<string>(type: "TEXT", maxLength: 3, nullable: false),
                     ReservationReference = table.Column<string>(type: "TEXT", maxLength: 13, nullable: true),
-                    VenueCode = table.Column<string>(type: "TEXT", maxLength: 3, nullable: true),
+                    VenueCode = table.Column<string>(type: "TEXT", maxLength: 5, nullable: false),
                     IsCancelled = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>

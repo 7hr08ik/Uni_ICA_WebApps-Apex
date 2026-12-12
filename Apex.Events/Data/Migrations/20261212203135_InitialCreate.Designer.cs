@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Apex.Events.Data.Migrations
 {
     [DbContext(typeof(EventsDbContext))]
-    [Migration("20261202221745_InitialCreate")]
+    [Migration("20261212203135_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -47,7 +47,8 @@ namespace Apex.Events.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("VenueCode")
-                        .HasMaxLength(3)
+                        .IsRequired()
+                        .HasMaxLength(5)
                         .HasColumnType("TEXT");
 
                     b.HasKey("EventId");
@@ -121,6 +122,9 @@ namespace Apex.Events.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("IsFirstAider")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsUnavailable")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("LastName")

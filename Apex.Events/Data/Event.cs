@@ -12,11 +12,11 @@ namespace Apex.Events.Data
         public required string Title { get; set; }
         [Required]
         public DateTime EventDate { get; set; }
-        [MinLength(3), MaxLength(3)]
+        [Required, MinLength(3), MaxLength(3)]
         public string EventTypeId { get; set; }
         [MinLength(13), MaxLength(13)]
         public string? ReservationReference { get; set; }
-        [MinLength(3), MaxLength(3)]
+        [Required, MinLength(5), MaxLength(5)]
         public string? VenueCode { get; set; }
         public bool IsCancelled { get; set; } // Allows for soft-deletes
 

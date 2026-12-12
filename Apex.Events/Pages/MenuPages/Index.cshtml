@@ -1,0 +1,35 @@
+@page
+@model Apex.Events.Pages.MenuPages.IndexModel
+
+@{
+    ViewData["Title"] = "Menus";
+}
+
+<h1>Menus</h1>
+
+<p><a asp-page="/Index">Home</a></p>
+
+@if (Model.CateringError != null)
+{
+    <div class="alert alert-warning">@Model.CateringError</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Items</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model.Menus)
+        {
+            <tr>
+                <td>@m.MenuId</td>
+                <td>@m.MenuName</td>
+                <td>@m.Items.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>

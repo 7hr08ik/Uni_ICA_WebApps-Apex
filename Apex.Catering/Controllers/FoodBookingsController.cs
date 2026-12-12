@@ -1,12 +1,13 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Apex.Catering.Data;
 using Apex.Catering.Dtos;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-// Add :int as workaround for issue with read write
+
 
 /// <summary>
 /// Provides API endpoints for managing food bookings.
+/// Added :int as workaround for issue with read write. 
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
@@ -42,7 +43,7 @@ public class FoodBookingsController : ControllerBase
 
         if (foodbooking == null)
         {
-            return NotFound();  
+            return NotFound();
         }
 
         // Map entity to DTO
