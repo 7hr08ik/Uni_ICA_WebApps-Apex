@@ -2,11 +2,11 @@ using Apex.Events.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-// Add :int as workaround for issue with read write
 namespace Apex.Events.Controllers;
 
 /// <summary>
 /// Provides API endpoints for managing staffings.
+/// Added :int as workaround for issue with read write
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
@@ -20,12 +20,14 @@ public class StaffingsController : ControllerBase
                            //    is copied to a local variable
     }
 
+    // GET: Full list of all staffings from api/Staffings
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Staffing>>> GetStaffings()
     {
         return await _context.Staffings.ToListAsync();
     }
 
+    // GET: Get a specific staffing by EventId and StaffId from api/Staffings/{eventId}/{staffId}
     [HttpGet("{eventId:int}/{staffId:int}")]
     public async Task<ActionResult<Staffing>> GetStaffing(int eventId, int staffId)
     {
@@ -39,6 +41,7 @@ public class StaffingsController : ControllerBase
         return staffing;
     }
 
+    // PUT: Update a specific staffing by EventId and StaffId from api/Staffings/{eventId}/{staffId}
     [HttpPut("{eventId:int}/{staffId:int}")]
     public async Task<IActionResult> PutStaffing(int eventId, int staffId, Staffing staffing)
     {
@@ -66,6 +69,7 @@ public class StaffingsController : ControllerBase
         return NoContent();
     }
 
+    // POST: Create a new staffing from api/Staffings
     [HttpPost]
     public async Task<ActionResult<Staffing>> PostStaffing(Staffing staffing)
     {
@@ -88,6 +92,7 @@ public class StaffingsController : ControllerBase
             staffing);
     }
 
+    // DELETE: Soft delete a specific staffing by EventId and StaffId from api/Staffings/{eventId}/{staffId}
     [HttpDelete("{eventId:int}/{staffId:int}")]
     public async Task<IActionResult> DeleteStaffing(int eventId, int staffId)
     {

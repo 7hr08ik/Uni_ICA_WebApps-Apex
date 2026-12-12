@@ -3,11 +3,11 @@ using Apex.Events.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-// Add :int as workaround for issue with read write
 namespace Apex.Events.Controllers;
 
 /// <summary>
 /// Provides API endpoints for managing staff records.
+/// Added :int as workaround for issue with read write
 /// </summary>
 /// <remarks>Supports retrieving, creating, updating, and deleting staff records.</remarks>
 [Route("api/[controller]")]
@@ -22,6 +22,7 @@ public class StaffController : ControllerBase
                            //    is copied to a local variable
     }
 
+    // GET: Full list of all staff from api/Staff
     [HttpGet]
     public async Task<ActionResult<IEnumerable<StaffDto>>> GetStaff()
     {
@@ -55,6 +56,7 @@ public class StaffController : ControllerBase
         }));
     }
 
+    // GET: Get a specific staff member by ID from api/Staff/5
     [HttpGet("{staffId:int}")]
     public async Task<ActionResult<StaffDto>> GetStaff(int staffId)
     {
@@ -92,6 +94,7 @@ public class StaffController : ControllerBase
         };
     }
 
+    // PUT: Update a specific staff member by ID from api/Staff/5
     [HttpPut("{staffId:int}")]
     public async Task<IActionResult> PutStaff(int staffId, Staff staff)
     {
@@ -119,6 +122,7 @@ public class StaffController : ControllerBase
         return NoContent();
     }
 
+    // POST: Create a new staff member from api/Staff
     [HttpPost]
     public async Task<ActionResult<StaffDto>> PostStaff(Staff staff)
     {
@@ -138,6 +142,7 @@ public class StaffController : ControllerBase
         });
     }
 
+    // DELETE: Soft delete a specific staff member by ID from api/Staff/5
     [HttpDelete("{staffId:int}")]
     public async Task<IActionResult> DeleteStaff(int staffId)
     {

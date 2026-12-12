@@ -3,11 +3,12 @@ using Apex.Events.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-// Add :int as workaround for issue with read write
+// 
 namespace Apex.Events.Controllers;
 
 /// <summary>
 /// Provides API endpoints for managing events.
+/// Added :int as workaround for issue with read write
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
@@ -21,6 +22,7 @@ public class EventsController : ControllerBase
                            //    is copied to a local variable
     }
 
+    // GET: Full list of all bookings from api/FoodBooking
     [HttpGet]
     public async Task<ActionResult<IEnumerable<EventDto>>> GetEvents()
     {
@@ -44,6 +46,7 @@ public class EventsController : ControllerBase
         }));
     }
 
+    // GET: Get a specific event by ID from api/Events/5
     [HttpGet("{eventId:int}")]
     public async Task<ActionResult<EventDetailDto>> GetEvent(int eventId)
     {
@@ -99,6 +102,7 @@ public class EventsController : ControllerBase
         };
     }
 
+    // PUT: Update a specific event by ID from api/Events/5
     [HttpPut("{eventId:int}")]
     public async Task<IActionResult> PutEvent(int eventId, Event @event)
     {
@@ -126,6 +130,7 @@ public class EventsController : ControllerBase
         return NoContent();
     }
 
+    // POST: Create a new event from api/Events
     [HttpPost]
     public async Task<ActionResult<EventDto>> PostEvent(Event @event)
     {
@@ -146,6 +151,7 @@ public class EventsController : ControllerBase
         });
     }
 
+    //  DELETE: Soft delete a specific event by ID from api/Events/5
     [HttpDelete("{eventId:int}")]
     public async Task<IActionResult> DeleteEvent(int eventId)
     {

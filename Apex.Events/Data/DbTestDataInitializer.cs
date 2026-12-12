@@ -16,11 +16,13 @@ namespace Apex.Events.Data
 
         public void Initialize()
         {
+            // Ensure the database is created
             if (_context.Events.Any())
             {
                 return;
             }
 
+            // Add test data for events, guests, guest bookings, staff, and staffings
             var events = new List<Event>
             {
                 new Event { EventId = 1, Title = "Hawthorne & Ellis Wedding", EventDate = new DateTime(2027, 2, 18), EventTypeId = "WED", ReservationReference = "CRKHL20270218", VenueCode = "CRKHL", IsCancelled = false },
@@ -185,6 +187,7 @@ namespace Apex.Events.Data
             _context.Staff.AddRange(staffMembers);
             _context.SaveChanges();
 
+            // Add staffing assignments for events and staff members
             var staffing = new List<Staffing>
             {
                 new Staffing { EventId = 1, StaffId = 1 },

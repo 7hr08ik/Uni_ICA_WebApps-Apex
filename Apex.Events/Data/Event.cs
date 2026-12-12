@@ -27,14 +27,5 @@ namespace Apex.Events.Data
         // Add relationship to GuestBooking - (One to many)
         // List on the PK side of the relationship
         public List<GuestBooking>? GuestBookings { get; set; } = new();
-
-        // Add relationship to EventType - (Many side)
-        //public Venues.Data.EventType? EventTypes { get; set; }
-
-        // Add relationship to Reservation - (One to one optional)
-        //public Venues.Data.Reservation? Reservations { get; set; }
-
-        // Add relationship to FoodBooking - (One to one optional)
-        //public Catering.Data.FoodBooking? FoodBookings { get; set; }
     }
 }

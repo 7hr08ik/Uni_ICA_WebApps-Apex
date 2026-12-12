@@ -2,11 +2,11 @@ using Apex.Events.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-// Add :int as workaround for issue with read write
 namespace Apex.Events.Controllers;
 
 /// <summary>
 /// Provides API endpoints for managing guest bookings.
+/// Added :int as workaround for issue with read write
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
@@ -19,12 +19,14 @@ public class GuestBookingsController : ControllerBase
         _context = context;
     }
 
+    /// GET: Full list of all guest bookings from api/GuestBookings
     [HttpGet]
     public async Task<ActionResult<IEnumerable<GuestBooking>>> GetGuestBookings()
     {
         return await _context.GuestBookings.ToListAsync();
     }
 
+    // GET: Get a specific guest booking by EventId and GuestId from api/GuestBookings/{eventId}/{guestId}
     [HttpGet("{eventId:int}/{guestId:int}")]
     public async Task<ActionResult<GuestBooking>> GetGuestBooking(int eventId, int guestId)
     {
@@ -38,6 +40,7 @@ public class GuestBookingsController : ControllerBase
         return guestBooking;
     }
 
+    // PUT: Update a specific guest booking by EventId and GuestId from api/GuestBookings/{eventId}/{guestId}
     [HttpPut("{eventId:int}/{guestId:int}")]
     public async Task<IActionResult> PutGuestBooking(int eventId, int guestId, GuestBooking guestBooking)
     {
@@ -65,6 +68,7 @@ public class GuestBookingsController : ControllerBase
         return NoContent();
     }
 
+    // POST: Create a new guest booking from api/GuestBookings
     [HttpPost]
     public async Task<ActionResult<GuestBooking>> PostGuestBooking(GuestBooking guestBooking)
     {
@@ -87,6 +91,7 @@ public class GuestBookingsController : ControllerBase
             guestBooking);
     }
 
+    // DELETE: Soft delete a specific guest booking by EventId and GuestId from api/GuestBookings/{eventId}/{guestId}
     [HttpDelete("{eventId:int}/{guestId:int}")]
     public async Task<IActionResult> DeleteGuestBooking(int eventId, int guestId)
     {

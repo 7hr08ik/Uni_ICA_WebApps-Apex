@@ -3,11 +3,11 @@ using Apex.Events.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-// Add :int as workaround for issue with read write
 namespace Apex.Events.Controllers;
 
 /// <summary>
 /// Provides API endpoints for managing guests.
+/// Added :int as workaround for issue with read write
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
@@ -21,6 +21,7 @@ public class GuestsController : ControllerBase
                            //    is copied to a local variable
     }
 
+    // GET: Full list of all guests from api/Guests
     [HttpGet]
     public async Task<ActionResult<IEnumerable<GuestDto>>> GetGuests()
     {
@@ -46,6 +47,7 @@ public class GuestsController : ControllerBase
         }));
     }
 
+    // GET: Get a specific guest by ID from api/Guests/5
     [HttpGet("{guestId:int}")]
     public async Task<ActionResult<GuestDto>> GetGuest(int guestId)
     {
@@ -76,6 +78,7 @@ public class GuestsController : ControllerBase
         };
     }
 
+    // PUT: Update a specific guest by ID from api/Guests/5
     [HttpPut("{guestId:int}")]
     public async Task<IActionResult> PutGuest(int guestId, Guest guest)
     {
@@ -103,6 +106,7 @@ public class GuestsController : ControllerBase
         return NoContent();
     }
 
+    // POST: Create a new guest from api/Guests
     [HttpPost]
     public async Task<ActionResult<GuestDto>> PostGuest(Guest guest)
     {
@@ -120,6 +124,7 @@ public class GuestsController : ControllerBase
         });
     }
 
+    // DELETE: Soft delete a specific guest by ID from api/Guests/5
     [HttpDelete("{guestId:int}")]
     public async Task<IActionResult> DeleteGuest(int guestId)
     {
