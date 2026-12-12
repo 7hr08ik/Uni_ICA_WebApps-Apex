@@ -18,7 +18,7 @@ public class MenusController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Menu
+    // GET: Full list of all menus from api/Menu
     [HttpGet]
     public async Task<ActionResult<IEnumerable<MenuDto>>> GetMenu()
     {
@@ -41,7 +41,7 @@ public class MenusController : ControllerBase
         }));
     }
 
-    // GET: api/Menu/5
+    // GET: Get a specific menu by ID from api/Menu/5
     [HttpGet("{menuid:int}")]
     public async Task<ActionResult<MenuDto>> GetMenu(int menuid)
     {
@@ -69,8 +69,7 @@ public class MenusController : ControllerBase
         };
     }
 
-    // PUT: api/Menu/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // PUT: Update a specific menu by ID from api/Menu/5
     [HttpPut("{menuid:int}")]
     public async Task<IActionResult> PutMenu(int? menuid, Menu menu)
     {
@@ -100,8 +99,7 @@ public class MenusController : ControllerBase
         return NoContent();
     }
 
-    // POST: api/Menu
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // POST: Create a new menu from api/Menu
     [HttpPost]
     public async Task<ActionResult<MenuDto>> PostMenu(Menu menu)
     {
@@ -115,7 +113,7 @@ public class MenusController : ControllerBase
         });
     }
 
-    // DELETE: api/Menu/5
+    // DELETE: Delete a specific menu by ID from api/Menu/5
     [HttpDelete("{menuid:int}")]
     public async Task<IActionResult> DeleteMenu(int? menuid)
     {

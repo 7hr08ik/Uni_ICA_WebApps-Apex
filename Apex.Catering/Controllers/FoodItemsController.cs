@@ -17,7 +17,7 @@ public class FoodItemsController : ControllerBase
         _context = context;
     }
 
-    // GET: api/FoodItem
+    // GET: Full list of all food items from api/FoodItem
     [HttpGet]
     public async Task<ActionResult<IEnumerable<FoodItemDto>>> GetFoodItem()
     {
@@ -31,7 +31,7 @@ public class FoodItemsController : ControllerBase
         }));
     }
 
-    // GET: api/FoodItem/5
+    // GET: Get a specific food item by ID from api/FoodItem/5
     [HttpGet("{fooditemid:int}")]
     public async Task<ActionResult<FoodItemDto>> GetFoodItem(int fooditemid)
     {
@@ -51,8 +51,7 @@ public class FoodItemsController : ControllerBase
         };
     }
 
-    // PUT: api/FoodItem/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // PUT: Update a specific food item by ID from api/FoodItem/5
     [HttpPut("{fooditemid:int}")]
     public async Task<IActionResult> PutFoodItem(int? fooditemid, FoodItem fooditem)
     {
@@ -82,8 +81,7 @@ public class FoodItemsController : ControllerBase
         return NoContent();
     }
 
-    // POST: api/FoodItem
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // POST: Create a new food item from api/FoodItem
     [HttpPost]
     public async Task<ActionResult<FoodItemDto>> PostFoodItem(FoodItem fooditem)
     {
@@ -98,7 +96,7 @@ public class FoodItemsController : ControllerBase
         });
     }
 
-    // DELETE: api/FoodItem/5
+    // DELETE: Delete a specific food item by ID from api/FoodItem/5
     [HttpDelete("{fooditemid:int}")]
     public async Task<IActionResult> DeleteFoodItem(int? fooditemid)
     {

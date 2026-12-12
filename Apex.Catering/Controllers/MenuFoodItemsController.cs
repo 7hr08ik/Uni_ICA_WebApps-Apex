@@ -16,14 +16,14 @@ public class MenuFoodItemsController : ControllerBase
         _context = context;
     }
 
-    // GET: api/MenuFoodItem
+    // GET: Full list of all menu food items from api/MenuFoodItem
     [HttpGet]
     public async Task<ActionResult<IEnumerable<MenuFoodItem>>> GetMenuFoodItem()
     {
         return await _context.MenuFoodItems.ToListAsync();
     }
 
-    // GET: api/MenuFoodItem/5
+    // GET: Get a specific menu food item by ID from api/MenuFoodItem/5
     [HttpGet("{menuid:int}")]
     public async Task<ActionResult<MenuFoodItem>> GetMenuFoodItem(int menuid)
     {
@@ -37,8 +37,7 @@ public class MenuFoodItemsController : ControllerBase
         return menufooditem;
     }
 
-    // PUT: api/MenuFoodItem/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // PUT: Update a specific menu food item by ID from api/MenuFoodItem/5
     [HttpPut("{menuid:int}")]
     public async Task<IActionResult> PutMenuFoodItem(int? menuid, MenuFoodItem menufooditem)
     {
@@ -68,8 +67,7 @@ public class MenuFoodItemsController : ControllerBase
         return NoContent();
     }
 
-    // POST: api/MenuFoodItem
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // POST: Create a new menu food item from api/MenuFoodItem
     [HttpPost]
     public async Task<ActionResult<MenuFoodItem>> PostMenuFoodItem(MenuFoodItem menufooditem)
     {
@@ -79,7 +77,7 @@ public class MenuFoodItemsController : ControllerBase
         return CreatedAtAction("GetMenuFoodItem", new { menuid = menufooditem.MenuId }, menufooditem);
     }
 
-    // DELETE: api/MenuFoodItem/5
+    // DELETE: Delete a specific menu food item by ID from api/MenuFoodItem/5
     [HttpDelete("{menuid:int}")]
     public async Task<IActionResult> DeleteMenuFoodItem(int? menuid)
     {

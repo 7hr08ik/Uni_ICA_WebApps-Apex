@@ -1,11 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-// In here we setup that details for the database, and the relationships between the tables
-// The database is created in the user's Documents folder, and is called [E4491341-Rob-Hickling]ICA-WebApps.db
+
 namespace Apex.Catering.Data
 {
     /// <summary>
     /// Provides Entity Framework Core access to menu-related data.
+    /// In here we setup that details for the database, and the relationships between the tables
+    /// The database is created in the user's Documents folder, and is called [E4491341-Rob-Hickling]ICA-WebApps.db
     /// </summary>
     /// <remarks>Uses a SQLite database stored in the user's Documents folder and configures the composite key
     /// and relationships for menu items.</remarks>

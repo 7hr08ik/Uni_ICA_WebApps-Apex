@@ -5,6 +5,10 @@ using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("MenuDbContext") ?? throw new InvalidOperationException("Connection string 'MenuDbContext' not found.");
 
+/// <summary>
+/// The main entry point for the Catering API.
+/// </summary>
+
 // Configure OpenAPI JSON options for .NET 10
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -14,12 +18,8 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 // Add services to the container.
 builder.Services.AddControllers();  // Register controllers with the framework
 builder.Services.AddOpenApi();      // Register OpenAPI/Swagger services - Original
-
-// Register the MenuDbContext.
-builder.Services.AddDbContext<MenuDbContext>();
-
-// Add the DbInitializer as a scoped service
-builder.Services.AddScoped<DbTestDataInitializer>();
+builder.Services.AddDbContext<MenuDbContext>(); // Register the MenuDbContext.
+builder.Services.AddScoped<DbTestDataInitializer>(); // Add the DbInitializer to add test data to the DB.
 
 // This variable MUST stay here. Needs to be AFTER builder services
 var app = builder.Build();

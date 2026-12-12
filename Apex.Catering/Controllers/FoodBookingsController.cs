@@ -3,8 +3,6 @@ using Apex.Catering.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-
-
 /// <summary>
 /// Provides API endpoints for managing food bookings.
 /// Added :int as workaround for issue with read write. 
@@ -19,7 +17,7 @@ public class FoodBookingsController : ControllerBase
         _context = context;
     }
 
-    // GET: api/FoodBooking
+    // GET: Full list of all bookings from api/FoodBooking
     [HttpGet]
     public async Task<ActionResult<IEnumerable<FoodBookingDto>>> GetFoodBooking()
     {
@@ -35,7 +33,7 @@ public class FoodBookingsController : ControllerBase
         }));
     }
 
-    // GET: api/FoodBooking/5
+    // GET: Get a specific booking by ID from api/FoodBooking/5
     [HttpGet("{foodbookingid:int}")]
     public async Task<ActionResult<FoodBookingDto>> GetFoodBooking(int foodbookingid)
     {
@@ -56,8 +54,7 @@ public class FoodBookingsController : ControllerBase
         };
     }
 
-    // POST: api/FoodBooking
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // POST: Create a new booking from api/FoodBooking
     [HttpPost]
     public async Task<ActionResult<FoodBookingDto>> PostFoodBooking(FoodBooking foodbooking)
     {
@@ -74,8 +71,7 @@ public class FoodBookingsController : ControllerBase
         });
     }
 
-    // PUT: api/FoodBooking/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // PUT: Update a specific booking by ID from api/FoodBooking/5
     [HttpPut("{foodbookingid:int}")]
     public async Task<IActionResult> PutFoodBooking(int? foodbookingid, FoodBooking foodbooking)
     {
@@ -112,7 +108,7 @@ public class FoodBookingsController : ControllerBase
         });
     }
 
-    // DELETE: api/FoodBooking/5
+    // DELETE: Delete a specific booking by ID from api/FoodBooking/5
     [HttpDelete("{foodbookingid:int}")]
     public async Task<IActionResult> DeleteFoodBooking(int? foodbookingid)
     {
