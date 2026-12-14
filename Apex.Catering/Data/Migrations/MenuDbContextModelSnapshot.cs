@@ -2,19 +2,16 @@
 using Apex.Catering.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Apex.Catering.Migrations
+namespace Apex.Catering.Data.Migrations
 {
     [DbContext(typeof(MenuDbContext))]
-    [Migration("20261212175700_InitialCreate")]
-    partial class InitialCreate
+    partial class MenuDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");

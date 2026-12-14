@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Apex.Catering.Migrations
+namespace Apex.Catering.Data.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration
