@@ -185,17 +185,16 @@
             // Seed the FoodBookings table with test data
             var foodBookings = new List<FoodBooking>
             {
-                // ClientReferenceId values represent event IDs from the events service.
-                new FoodBooking { FoodBookingId = 1, ClientReferenceId = 1, NumberOfGuests = 120, MenuId = 1 },
-                new FoodBooking { FoodBookingId = 2, ClientReferenceId = 2, NumberOfGuests = 45, MenuId = 2 },
-                new FoodBooking { FoodBookingId = 3, ClientReferenceId = 3, NumberOfGuests = 80, MenuId = 3 },
-                new FoodBooking { FoodBookingId = 4, ClientReferenceId = 4, NumberOfGuests = 60, MenuId = 4 },
-                new FoodBooking { FoodBookingId = 5, ClientReferenceId = 5, NumberOfGuests = 30, MenuId = 2 },
-                new FoodBooking { FoodBookingId = 6, ClientReferenceId = 6, NumberOfGuests = 75, MenuId = 5 },
-                new FoodBooking { FoodBookingId = 7, ClientReferenceId = 7, NumberOfGuests = 24, MenuId = 6 },
-                new FoodBooking { FoodBookingId = 8, ClientReferenceId = 8, NumberOfGuests = 50, MenuId = 7 },
-                new FoodBooking { FoodBookingId = 9, ClientReferenceId = 9, NumberOfGuests = 90, MenuId = 8 },
-                new FoodBooking { FoodBookingId = 10, ClientReferenceId = 10, NumberOfGuests = 110, MenuId = 9 },
+                // ClientReferenceId values represent event IDs from the events service. Guest counts match
+                // each event's booked guest list, and menus suit the event type.
+                new FoodBooking { FoodBookingId = 1, ClientReferenceId = 1, NumberOfGuests = 120, MenuId = 1 }, // Hawthorne & Ellis Wedding
+                new FoodBooking { FoodBookingId = 2, ClientReferenceId = 2, NumberOfGuests = 140, MenuId = 3 }, // Summer Sounds Festival
+                new FoodBooking { FoodBookingId = 3, ClientReferenceId = 3, NumberOfGuests = 70, MenuId = 3 }, // Mia's 30th Birthday
+                new FoodBooking { FoodBookingId = 4, ClientReferenceId = 4, NumberOfGuests = 25, MenuId = 7 }, // Apex Partners Breakfast
+                new FoodBooking { FoodBookingId = 5, ClientReferenceId = 5, NumberOfGuests = 80, MenuId = 9 }, // Autumn Charity Gala
+                new FoodBooking { FoodBookingId = 6, ClientReferenceId = 6, NumberOfGuests = 60, MenuId = 9 }, // Winter Makers Market (cancelled event)
+                new FoodBooking { FoodBookingId = 7, ClientReferenceId = 7, NumberOfGuests = 85, MenuId = 5 }, // Harper Family Reunion
+                new FoodBooking { FoodBookingId = 8, ClientReferenceId = 8, NumberOfGuests = 40, MenuId = 6 }, // Christmas Craft Workshop
             };
             _context.FoodBookings.AddRange(foodBookings);
             _context.SaveChanges();
