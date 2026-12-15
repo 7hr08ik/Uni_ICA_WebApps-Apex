@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "[Hickling_Robert__E4491341]_WebApps-ICA",
+    "Projects": [
+      {
+        "Path": "Apex.Venues\\Apex.Venues.csproj",
+        "Action": "Start",
+        "DebugTarget": "Apex.Venues"
+      },
+      {
+        "Path": "Apex.Catering\\Apex.Catering.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Apex.Events\\Apex.Events.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  }
+]
