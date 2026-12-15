@@ -3,7 +3,6 @@ using Apex.Events.Dtos;
 using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace Apex.Events.Pages.EventPages;
 

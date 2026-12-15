@@ -9,75 +9,82 @@
 
 <h4>Event</h4>
 <hr />
+
 <div class="row">
     <div class="col-md-4">
+        @* Step 1: Choose the date + time *@
         <form method="get" class="mb-4">
             <div class="form-group">
-                <label asp-for="SelectedEventDate" class="control-label">Prefered Event date</label>
-                <input asp-for="SelectedEventDate" class="form-control" type="date" required />
+                <label asp-for="SelectedEventDate" class="control-label">Chosen Event Date</label>
+                <input asp-for="SelectedEventDate" class="form-control" required />
+                <span asp-validation-for="Event.EventDate" class="text-danger"></span>
             </div>
-            @* <div class="form-group">
-                <label asp-for="SelectedEndDate" class="control-label">Search through</label>
-                <input asp-for="SelectedEndDate" class="form-control" type="date" required />
-            </div> *@
-            <div class="form-group">
-                <label asp-for="SelectedEventTypeId" class="control-label">Event Package Type</label>
-                <select asp-for="SelectedEventTypeId" class="form-control" disabled="@(!Model.SelectedEventDate.HasValue)">
-                    <option value="">-- Select event type --</option>
-                    @foreach (var t in Model.EventTypes)
-                    {
-                        if (Model.SelectedEventTypeId == t.Id)
-                        {
-                            <option value="@t.Id" selected>@t.Title</option>
-                        }
-                        else
-                        {
-                            <option value="@t.Id">@t.Title</option>
-                        }
-                    }
-                </select>
-                <small class="text-muted">Select a date first, then choose an event type.</small>
-            </div>
-            <button type="submit" class="btn btn-secondary">Submit</button>
+            <button type="submit" class="btn btn-secondary mt-2">Next</button>
         </form>
 
-        @if (Model.SelectedEventDate.HasValue && !string.IsNullOrWhiteSpace(Model.SelectedEventTypeId))
+        @* Step 2: Choose the event type *@
+        @if (Model.SelectedEventDate.HasValue)
+        {
+            <form method="get" class="mb-4">
+                <input type="hidden" asp-for="SelectedEventDate" />
+
+                <div class="form-group">
+                    <label asp-for="SelectedEventTypeId" class="control-label">Event Type </label>
+
+                    <select asp-for="SelectedEventTypeId" class="form-control" required>
+                        <option value="">-- Select event type --</option>
+                        @foreach (var eventType in Model.EventTypes)
+                        {
+                            <option value="@eventType.Id">
+                                @eventType.Title
+                            </option>
+                        }
+                    </select>
+
+                    <small class="text-muted">Select an event type, then continue.</small>
+                </div>
+
+                <button type="submit" class="btn btn-secondary mt-2">Next</button>
+            </form>
+        }
+
+        @* Step 3: Complete the event and choose a venue *@
+        @if (Model.SelectedEventDate.HasValue &&!string.IsNullOrWhiteSpace(Model.SelectedEventTypeId))
         {
             <form method="post">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
                 @if (Model.VenueError != null)
                 {
                     <div class="alert alert-warning">@Model.VenueError</div>
                 }
+
                 <input type="hidden" asp-for="Event.EventDate" />
                 <input type="hidden" asp-for="Event.EventTypeId" />
+
                 <div class="form-group">
                     <label asp-for="Event.Title" class="control-label"></label>
                     <input asp-for="Event.Title" class="form-control" />
                     <span asp-validation-for="Event.Title" class="text-danger"></span>
                 </div>
+
                 <div class="form-group">
                     <label asp-for="Event.VenueCode" class="control-label"></label>
+
                     <select id="Event_VenueCode" name="Event.VenueCode" class="form-control" required>
                         <option value="">-- Select venue --</option>
-                        @foreach (var v in Model.AvailableVenues)
+                        @foreach (var venue in Model.AvailableVenues)
                         {
-                            <option value="@v.Code.Trim()">@v.Name (@v.Code) - capacity @v.Capacity</option>
+                            <option value="@venue.Code.Trim()"> 
+                                @venue.Name (@venue.Code) - capacity @venue.Capacity 
+                            </option>
                         }
                     </select>
+
                     <span asp-validation-for="Event.VenueCode" class="text-danger"></span>
                 </div>
-                <div class="form-group">
-                    <label asp-for="Event.ReservationReference" class="control-label"></label>
-                    <input asp-for="Event.ReservationReference" class="form-control" readonly />
-                    <span asp-validation-for="Event.ReservationReference" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="Event.IsCancelled" class="control-label"></label>
-                    <input asp-for="Event.IsCancelled" class="form-check-input" />
-                    <span asp-validation-for="Event.IsCancelled" class="text-danger"></span>
-                </div>
-                <div class="form-group">
+
+                <div class="form-group mt-3">
                     <input type="submit" value="Create" class="btn btn-primary" />
                 </div>
             </form>
@@ -90,5 +97,7 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
