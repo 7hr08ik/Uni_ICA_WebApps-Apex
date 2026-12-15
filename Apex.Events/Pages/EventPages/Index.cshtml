@@ -2,41 +2,59 @@
 @model Apex.Events.Pages.EventPages.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Events";
 }
 
-<h1>Index</h1>
+<div class="text-center">
+<h1>Events</h1>
+</div>
 
-<p>
-    <a asp-page="Create">Book Event</a>
+<p class="text-center">
+    <a class="btn btn-primary" asp-page="Create">Book Event</a>
 </p>
+
 <table class="table">
     <thead>
+        @* Column Headers *@
         <tr>
-            <th>@Html.DisplayNameFor(model => model.Events[0].Title)</th>
             <th>@Html.DisplayNameFor(model => model.Events[0].EventDate)</th>
             <th>@Html.DisplayNameFor(model => model.Events[0].EventTypeId)</th>
+            <th>@Html.DisplayNameFor(model => model.Events[0].Title)</th>
+            <th>Guests</th>
             <th>@Html.DisplayNameFor(model => model.Events[0].ReservationReference)</th>
-            <th>@Html.DisplayNameFor(model => model.Events[0].VenueCode)</th>
             <th>@Html.DisplayNameFor(model => model.Events[0].IsCancelled)</th>
+            <th>First-Aid Warning</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
 @foreach (var item in Model.Events) {
-        <tr>
-            <td>@Html.DisplayFor(model => item.Title)</td>
+        @* Column Data *@
+            <tr>
             <td>@Html.DisplayFor(model => item.EventDate)</td>
             <td>@Html.DisplayFor(model => item.EventTypeId)</td>
+            <td>@Html.DisplayFor(model => item.Title)</td>
+            @* List taken from GuestBookings that are tagged as IsAttending *@
+            <td>@(item.GuestBookings?.Count(booking => booking.IsAttending) ?? 0)</td>
             <td>@Html.DisplayFor(model => item.ReservationReference)</td>
-            <td>@Html.DisplayFor(model => item.VenueCode)</td>
             <td>@Html.DisplayFor(model => item.IsCancelled)</td>
+            @* Display a tick, if there is no first aider available *@
+            <td>
+                <input type="checkbox" disabled checked="@(item.Staffings?.Any(staffing => staffing.Staff?.IsFirstAider == true) != true ? "checked" : null)" />
+            </td>
             <td>
                 <a asp-page="./Edit" asp-route-eventid="@item.EventId">Edit</a> |
-                <a asp-page="./Details" asp-route-eventid="@item.EventId">Details</a> |
+                <a asp-page="./Details" asp-route-eventid="@item.EventId">Details</a>
+                @if (!item.IsCancelled)
+                {
+                    <text> | </text>
+                    <a asp-page="./SoftDelete" asp-route-eventid="@item.EventId">Cancel</a>
+                }
+                <text> | </text>
                 <a asp-page="./Delete" asp-route-eventid="@item.EventId">Delete</a>
             </td>
         </tr>
 }
     </tbody>
 </table>
+
