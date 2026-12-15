@@ -5,8 +5,8 @@
     ViewData["Title"] = "Details";
 }
 
+@* Displays the selected event and its core details. *@
 <h1>Details</h1>
-
 <div>
     <h4>Event</h4>
     <hr />
@@ -26,6 +26,8 @@
     </dl>
 </div>
 
+@* Displays venue reservation information retrieved from the Venues API.
+   An error message is shown when the reservation cannot be loaded. *@
 <div>
     <h4>Venue (from Venues API)</h4>
     <hr />
@@ -54,6 +56,110 @@
     }
 </div>
 
+@* Displays all guests booked for the event, including their attendance status. *@
+<div>
+    <h4>Guests (@Model.GuestBookings.Count booked, @Model.AttendingCount attending)</h4>
+    <hr />
+    @if (Model.GuestBookings.Count == 0)
+    {
+        <p class="text-muted">No guests booked for this event.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Guest</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Attending</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var booking in Model.GuestBookings)
+                {
+                    <tr>
+                        <td>@(booking.Guest != null ? $"{booking.Guest.FirstName} {booking.Guest.LastName}" : "?")</td>
+                        <td>@(booking.Guest?.Email ?? "-")</td>
+                        <td>@(booking.Guest?.Phone ?? "-")</td>
+                        <td>@(booking.IsAttending ? "Yes" : "No")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@* Displays staff members assigned to the event and their responsibilities. *@
+<div>
+    <h4>Staff (@Model.Staffings.Count assigned)</h4>
+    <hr />
+    @if (Model.Staffings.Count == 0)
+    {
+        <p class="text-muted">No staff assigned to this event.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Staff member</th>
+                    <th>Role</th>
+                    <th>First aider</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var staffing in Model.Staffings)
+                {
+                    <tr>
+                        <td>@(staffing.Staff != null ? $"{staffing.Staff.FirstName} {staffing.Staff.LastName}" : "?")</td>
+                        <td>@(staffing.Staff?.Role ?? "-")</td>
+                        <td>@(staffing.Staff != null && staffing.Staff.IsFirstAider ? "Yes" : "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@* Displays catering information retrieved from the Catering API.
+   Food bookings are matched to the current event by their client reference ID. *@
+<div>
+    <h4>Food bookings (from Catering API)</h4>
+    <hr />
+    @if (Model.CateringError != null)
+    {
+        <div class="alert alert-warning">@Model.CateringError</div>
+    }
+    else if (Model.FoodBookings.Count == 0)
+    {
+        <p class="text-muted">No food bookings for this event.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Menu</th>
+                    <th>Guests catered for</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var booking in Model.FoodBookings)
+                {
+                    <tr>
+                        <td>@booking.FoodBookingId</td>
+                        <td>@(Model.MenuNames.GetValueOrDefault(booking.MenuId) ?? $"Menu {booking.MenuId}")</td>
+                        <td>@booking.NumberOfGuests</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@* Provides navigation to edit the current event or return to the event list. *@
 <div>
     <a asp-page="./Edit" asp-route-eventid="@Model.Event.EventId">Edit</a> |
     <a asp-page="./Index">Back to List</a>
