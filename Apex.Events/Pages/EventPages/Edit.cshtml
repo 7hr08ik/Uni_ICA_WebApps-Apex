@@ -26,18 +26,23 @@
             </div>
             <div class="form-group">
                 <label asp-for="Event.EventTypeId" class="control-label"></label>
-                <input asp-for="Event.EventTypeId" class="form-control" />
-                <span asp-validation-for="Event.EventTypeId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Event.ReservationReference" class="control-label"></label>
-                <input asp-for="Event.ReservationReference" class="form-control" readonly />
-                <span asp-validation-for="Event.ReservationReference" class="text-danger"></span>
+                <select asp-for="Event.EventTypeId" class="form-control" required>
+                    <option value="">-- Select event type --</option>
+                    <option value="con">Conference</option>
+                    <option value="met">Meeting</option>
+                    <option value="pty">Party</option>
+                    <option value="wed">Wedding</option>
+                </select>
             </div>
             <div class="form-group">
                 <label asp-for="Event.VenueCode" class="control-label"></label>
                 <input asp-for="Event.VenueCode" class="form-control" />
                 <span asp-validation-for="Event.VenueCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Event.ReservationReference" class="control-label"></label>
+                <input asp-for="Event.ReservationReference" class="form-control" readonly />
+                <span asp-validation-for="Event.ReservationReference" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Event.IsCancelled" class="control-label"></label>

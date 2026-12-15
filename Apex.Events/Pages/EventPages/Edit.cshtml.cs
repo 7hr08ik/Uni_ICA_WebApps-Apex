@@ -1,8 +1,8 @@
+using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
-using Apex.Events.Services;
 
 namespace Apex.Events.Pages.EventPages;
 
