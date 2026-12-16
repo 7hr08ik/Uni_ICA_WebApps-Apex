@@ -5,7 +5,7 @@ Student web-app project for the **Web App and Services Development** module (ICA
 ## Tech stack
 
 - ASP.NET Core 10 — Razor Pages + Web API
-- Entity Framework Core (SQL Server)
+- Entity Framework Core (SQLite)
 - C#
 
 ## Projects
@@ -23,6 +23,11 @@ In Visual Studio, select the `[Hickling_Robert__E4491341]_WebApps-ICA` launch pr
 ## Decisions
 
 - Staff soft-delete*: staff members are marked `IsUnavailable = true` on delete rather than removed, useful for staff holiday, and HR purposes. Cancelled staff are excluded from API responses.
+
+## Known problems
+
+- Test Data in Events has no reservation reference. Created events WILL have. Need to figure out function and procedure for making testdata generate and add references.
+- Event Edit page still uses the old single-date availability lookup and can re-introduce dangling references (follow-up candidate).
 
 ## Development notes & alternatives
 
@@ -56,7 +61,9 @@ To connect the 3 DBs through Events razorpages
 - https://stackoverflow.com/questions/50003207/showing-data-from-a-list-to-a-razor-view - Fix displaying a list of data in Razor Pages (Menus)
 - https://www.aspsnippets.com/Articles/3175/Bind-Populate-DropDownList-in-ASPNet-Core-Razor-Pages/ - Create drop down menus
 - https://learn.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests
-- https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory
+- https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory 
+- https://stackoverflow.com/questions/51827075/how-do-i-populate-a-dropdown-list-using-razor-pages-with-no-controller - Dropdown menus with requirements
+- https://www.aspsnippets.com/Articles/3259/ASPNet-Core-Populate-Select-List-from-Database/
 
 ## TODO / next steps
 
