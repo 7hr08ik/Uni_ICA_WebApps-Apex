@@ -26,6 +26,12 @@
     </dl>
 </div>
 
+@* Provides navigation to edit the current event or return to the event list. *@
+<div>
+    <a asp-page="./Edit" asp-route-eventid="@Model.Event.EventId">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>
+
 @* Displays venue reservation information retrieved from the Venues API.
    An error message is shown when the reservation cannot be loaded. *@
 <div>
@@ -157,10 +163,4 @@
             </tbody>
         </table>
     }
-</div>
-
-@* Provides navigation to edit the current event or return to the event list. *@
-<div>
-    <a asp-page="./Edit" asp-route-eventid="@Model.Event.EventId">Edit</a> |
-    <a asp-page="./Index">Back to List</a>
 </div>
