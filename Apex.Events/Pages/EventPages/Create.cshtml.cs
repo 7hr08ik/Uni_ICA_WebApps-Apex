@@ -8,7 +8,6 @@ namespace Apex.Events.Pages.EventPages;
 
 /// <summary>
 /// Provides the page model for creating events.
-/// Here is where all the processing happens for the page.
 /// </summary>
 public class CreateModel : PageModel
 {
@@ -21,43 +20,80 @@ public class CreateModel : PageModel
         _venuesService = venuesService;
     }
 
+    // Create variables
     public List<EventTypeDto> EventTypes { get; set; } = new();
     public List<AvailabilityDto> AvailableVenues { get; set; } = new();
+    public List<DateTime> MonthOptions { get; set; } = new();
+    public List<DateTime> DateOptions { get; set; } = new();
     public string? VenueError { get; set; }
-
     [BindProperty(SupportsGet = true)]
     public string? SelectedEventTypeId { get; set; }
-
+    [BindProperty(SupportsGet = true)]
+    public string? SelectedVenueCode { get; set; }
+    [BindProperty(SupportsGet = true)]
+    public DateTime? SelectedMonth { get; set; }
     [BindProperty(SupportsGet = true)]
     public DateTime? SelectedEventDate { get; set; }
+    private static readonly DateTime DateSearchStart = DateTime.Today;
+    private static readonly DateTime DateSearchEnd = DateTime.Today.AddMonths(24);
 
-    [BindProperty(SupportsGet = true)]
-    public DateTime SelectedEndDate { get; set; } = DateTime.Now.AddYears(1);
-
+    // Main page loop
     public async Task OnGetAsync()
     {
+        // Variables
         Event.EventDate = SelectedEventDate ?? default;
         Event.EventTypeId = SelectedEventTypeId ?? string.Empty;
-
         EventTypes = await _venuesService.GetEventTypesAsync() ?? new();
+
+        // Sanity Check
         if (EventTypes.Count == 0)
         {
-            VenueError = "Could not load event types from the Venues API. Is the Venues service running?";
+            VenueError = "Could not load event types from the Venues API.";
         }
 
-        if (!string.IsNullOrWhiteSpace(SelectedEventTypeId) && SelectedEventDate.HasValue)
+        // `SelectedEventTypeId` may be null, so added this check to fix the warning
+        if (string.IsNullOrWhiteSpace(SelectedEventTypeId))
         {
-            AvailableVenues = await _venuesService.GetAvailabilityAsync(SelectedEventTypeId, SelectedEventDate.Value, SelectedEndDate) ?? new();
-            if (AvailableVenues.Count == 0)
-            {
-                VenueError = "No venues available for the selected event type and date.";
-            }
+            return;
         }
 
-        // Auto-populate the reservation reference (venue + date) by default.
-        if (!string.IsNullOrWhiteSpace(Event.VenueCode) && Event.EventDate != default)
+        // Fetch all availability for the chosen type.
+        var availability = await _venuesService.GetAvailabilityAsync(SelectedEventTypeId, DateSearchStart, DateSearchEnd) ?? new();
+        AvailableVenues = availability
+            .GroupBy(a => a.Code.Trim())
+            .Select(group => group.First())
+            .ToList();
+
+        // Check for none
+        if (AvailableVenues.Count == 0)
         {
-            Event.ReservationReference = $"{Event.VenueCode}{Event.EventDate:yyyyMMdd}";
+            VenueError = "No venues available for the selected event type.";
+            return;
+        }
+
+        // Filter the availability to only include the selected venue code, if any.
+        var venueRows = availability.Where(a => a.Code.Trim() == SelectedVenueCode?.Trim()).ToList();
+        if (string.IsNullOrWhiteSpace(SelectedVenueCode) || venueRows.Count == 0)
+        {
+            // A venue with no slot for this type leaves the month and date lists empty.
+            return;
+        }
+
+        MonthOptions = venueRows
+            .Select(a => new DateTime(a.Date.Year, a.Date.Month, 1))
+            .Distinct()
+            .OrderBy(month => month)
+            .ToList();
+
+        // When month is selected, filter the availability to only include that month.
+        if (SelectedMonth.HasValue)
+        {
+            DateOptions = venueRows
+                .Where(a => a.Date.Year == SelectedMonth.Value.Year && a.Date.Month == SelectedMonth.Value.Month)
+                .Select(a => a.Date.Date)
+                .Distinct()
+                .OrderBy(date => date)
+                .ToList();
         }
     }
 
@@ -72,35 +108,24 @@ public class CreateModel : PageModel
     {
         if (!ModelState.IsValid)
         {
+            // Keep what the user picked so the wizard re-renders with their choices intact.
             SelectedEventDate = Event.EventDate;
             SelectedEventTypeId = Event.EventTypeId;
-            EventTypes = await _venuesService.GetEventTypesAsync() ?? new();
-            if (!string.IsNullOrWhiteSpace(Event.EventTypeId) && Event.EventDate != default)
-            {
-                AvailableVenues = await _venuesService.GetAvailabilityAsync(Event.EventTypeId, Event.EventDate, SelectedEndDate) ?? new();
-            }
+            SelectedVenueCode = Event.VenueCode;
             return Page();
-        }
-
-        // Auto-populate the reference by default (venue + date).
-        if (string.IsNullOrWhiteSpace(Event.ReservationReference) && !string.IsNullOrWhiteSpace(Event.VenueCode) && Event.EventDate != default)
-        {
-            Event.ReservationReference = $"{Event.VenueCode}{Event.EventDate:yyyyMMdd}";
         }
 
         // Reserve the venue via the Venues API. If Venues is unavailable,
         // proceed without a reference (graceful degradation).
         if (!string.IsNullOrWhiteSpace(Event.VenueCode) && Event.EventDate != default)
         {
-            // Venues stores availability dates with a time component; match the exact
-            // availability entry so the POST date compares equal.
-            var availabilityDate = Event.EventDate;
-            var availability = await _venuesService.GetAvailabilityAsync(Event.EventTypeId, Event.EventDate, Event.EventDate);
-            var match = availability?.FirstOrDefault(a => a.Code.Trim() == Event.VenueCode && a.Date.Date == Event.EventDate.Date);
-            if (match is not null)
-            {
-                availabilityDate = match.Date;
-            }
+            // Venues stores availability with a time component and rejects anything but an
+            // exact datetime match, so reserve the earliest slot on the event date.
+            var availability = await _venuesService.GetAvailabilityAsync(Event.EventTypeId, Event.EventDate, Event.EventDate.AddDays(14));
+            var match = availability?.Where(a => a.Code.Trim() == Event.VenueCode && a.Date.Date == Event.EventDate.Date)
+                .OrderBy(a => a.Date)
+                .FirstOrDefault();
+            var availabilityDate = match?.Date ?? Event.EventDate;
 
             var reservation = await _venuesService.CreateReservationAsync(new Apex.Events.Dtos.ReservationPostDto
             {
