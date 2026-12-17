@@ -165,7 +165,7 @@ namespace Apex.Events.Data
                 new Guest { GuestId = 120, FirstName = "Anonymised", LastName = "Guest 120", Email = null, Phone = null, IsAnonymised = true },
                 new Guest { GuestId = 121, FirstName = "Harry", LastName = "Hall", Email = null, Phone = "07100000121", IsAnonymised = false },
                 new Guest { GuestId = 122, FirstName = "Ella", LastName = "Reed", Email = "ella.reed@example.com", Phone = "07100000122", IsAnonymised = false },
-                new Guest { GuestId = 123, FirstName = "Florence", LastName = "AdAMS", Email = "florence.adams@example.com", Phone = "07100000123", IsAnonymised = false },
+                new Guest { GuestId = 123, FirstName = "Florence", LastName = "Adams", Email = "florence.adams@example.com", Phone = "07100000123", IsAnonymised = false },
                 new Guest { GuestId = 124, FirstName = "Amelia", LastName = "Ellis", Email = "amelia.ellis@example.com", Phone = "07100000124", IsAnonymised = false },
                 new Guest { GuestId = 125, FirstName = "Ava", LastName = "Murphy", Email = "ava.murphy@example.com", Phone = "07100000125", IsAnonymised = false },
                 new Guest { GuestId = 126, FirstName = "Leo", LastName = "Edwards", Email = "leo.edwards@example.com", Phone = null, IsAnonymised = false },
