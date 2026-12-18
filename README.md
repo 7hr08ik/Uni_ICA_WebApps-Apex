@@ -22,7 +22,9 @@ In Visual Studio, select the `[Hickling_Robert__E4491341]_WebApps-ICA` launch pr
 
 ## Decisions
 
-- Staff soft-delete*: staff members are marked `IsUnavailable = true` on delete rather than removed, useful for staff holiday, and HR purposes. Cancelled staff are excluded from API responses.
+- Events Compnay: I am working from the assumption that the events company works through email invitations to guests. This explains why they use a database full of guest information.
+- Top navbar, will contain all relevant pages for booking an event. The user will have easy access to all pages required to book an event, guests, staff, and food.
+- Staff soft-delete: staff members are marked `IsUnavailable = true` on delete rather than removed, useful for staff holiday, and HR purposes. Cancelled staff are excluded from API responses.
 
 ## Known problems
 
