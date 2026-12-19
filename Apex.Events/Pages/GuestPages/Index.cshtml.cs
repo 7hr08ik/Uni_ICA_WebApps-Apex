@@ -1,7 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
+using Apex.Events.Data;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
 
 namespace Apex.Events.Pages.GuestPages;
 
@@ -16,8 +15,19 @@ public class IndexModel : PageModel
 
     public IList<Guest> Guests { get; set; } = default!;
 
+    // List needed for table view
+    public int TotalGuests { get; private set; }
+
     public async Task OnGetAsync()
     {
-        Guests = await _context.Guests.ToListAsync();
+        // Count each guest's bookings.
+        Guests = await _context.Guests
+            .Include(guest => guest.GuestBookings)
+            .ToListAsync();
+        TotalGuests = Guests.Count; // Send to TotalGuests
     }
+
+    // Count Attended events.
+    public int GetAttendedBookingCount(Guest guest) =>
+        guest.GuestBookings?.Count(booking => booking.IsAttending) ?? 0;
 }

@@ -89,6 +89,25 @@
                         <td>@(booking.Guest?.Email ?? "-")</td>
                         <td>@(booking.Guest?.Phone ?? "-")</td>
                         <td>@(booking.IsAttending ? "Yes" : "No")</td>
+                        @* Add toggle button for attendance *@
+                        <td>
+                            @* Use POST method, Call it MarkAttendance
+                                Input == pass eventid, guestid, and isAttending as parameters. *@
+                            <form method="post" asp-page-handler="MarkAttendance">
+                                <input type="hidden" name="eventid" value="@Model.Event.EventId" />
+                                <input type="hidden" name="guestid" value="@booking.GuestId" />
+                                @if (booking.IsAttending)
+                                {
+                                    <input type="hidden" name="isAttending" value="false" />
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">Mark not attending</button>
+                                }
+                                else
+                                {
+                                    <input type="hidden" name="isAttending" value="true" />
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Mark attending</button>
+                                }
+                            </form>
+                        </td>
                     </tr>
                 }
             </tbody>

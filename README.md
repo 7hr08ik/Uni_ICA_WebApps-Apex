@@ -28,7 +28,7 @@ In Visual Studio, select the `[Hickling_Robert__E4491341]_WebApps-ICA` launch pr
 
 ## Known problems
 
-- Test Data in Events has no reservation reference. Created events WILL have. Need to figure out function and procedure for making testdata generate and add references.
+- Events DbTestDataInitializer names references, but they currently do not get created in the Venues DB. Newly created events WILL have references. Need to figure out function and procedure for making testdata generate and add references.
 - Event Edit page still uses the old single-date availability lookup and can re-introduce dangling references (follow-up candidate).
 
 ## Development notes & alternatives

@@ -2,35 +2,53 @@
 @model Apex.Events.Pages.GuestPages.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Guests";
 }
 
-<h1>Index</h1>
+<div class="text-center">
+    <h1>Guests</h1>
+</div>
 
-<p><a asp-page="/Index">Home</a></p>
-
-<p>
-    <a asp-page="Create">Create New</a>
+@* List total number of registered guests *@
+<p class="text-center">
+    Total registered guests: <strong>@Model.TotalGuests</strong>
 </p>
+
+@* Buttons *@
+<p class="text-center">
+    <a class="btn btn-primary" asp-page="Create">New Guest</a> | 
+    <a class="btn btn-primary" asp-page="/GuestPages/Book">Book Guests</a>
+
+</p>
+
 <table class="table">
     <thead>
+        @* Column Headers *@
         <tr>
             <th>@Html.DisplayNameFor(model => model.Guests[0].FirstName)</th>
             <th>@Html.DisplayNameFor(model => model.Guests[0].LastName)</th>
             <th>@Html.DisplayNameFor(model => model.Guests[0].Email)</th>
             <th>@Html.DisplayNameFor(model => model.Guests[0].Phone)</th>
             <th>@Html.DisplayNameFor(model => model.Guests[0].IsAnonymised)</th>
+            <th>Bookings</th>
+            <th>Events attended</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.Guests) {
+        @foreach (var item in Model.Guests)
+        {
+            @* Column Data *@
         <tr>
             <td>@Html.DisplayFor(model => item.FirstName)</td>
             <td>@Html.DisplayFor(model => item.LastName)</td>
             <td>@Html.DisplayFor(model => item.Email)</td>
             <td>@Html.DisplayFor(model => item.Phone)</td>
             <td>@Html.DisplayFor(model => item.IsAnonymised)</td>
+            @* Get the item (from the cshtml), GuestBookings? (nullable) as a Count shown as an Int *@
+            <td>@(item.GuestBookings?.Count ?? 0)</td>
+            @* From the Model, show the functions output *@
+            <td>@Model.GetAttendedBookingCount(item)</td>
             <td>
                 <a asp-page="./Edit" asp-route-guestid="@item.GuestId">Edit</a> |
                 <a asp-page="./Details" asp-route-guestid="@item.GuestId">Details</a> |

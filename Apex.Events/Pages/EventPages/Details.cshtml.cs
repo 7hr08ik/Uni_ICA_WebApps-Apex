@@ -1,10 +1,9 @@
+using Apex.Events.Data;
+using Apex.Events.Dtos;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
-using Apex.Events.Dtos;
-using Apex.Venues.Dtos;
-using Apex.Events.Services;
 
 namespace Apex.Events.Pages.EventPages;
 
@@ -84,5 +83,24 @@ public class DetailsModel : PageModel
         }
 
         return Page();
+    }
+
+    // Asked copilot for help creating a toggleable button.
+    public async Task<IActionResult> OnPostMarkAttendanceAsync(int eventid, int guestid, bool isAttending)
+    {
+        // Bookings have no ID of their own, so the event + guest pair is what locates the row.
+        // Looking it up by both keys also means this can only edit a booking that really exists.
+        var booking = await _context.GuestBookings
+            .FirstOrDefaultAsync(b => b.EventId == eventid && b.GuestId == guestid);
+
+        if (booking is null)
+        {
+            return NotFound();
+        }
+
+        booking.IsAttending = isAttending;
+        await _context.SaveChangesAsync();
+
+        return RedirectToPage("./Details", new { eventid });
     }
 }
