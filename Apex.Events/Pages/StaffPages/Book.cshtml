@@ -1,0 +1,80 @@
+@page
+@model Apex.Events.Pages.StaffPages.BookModel
+
+@{
+    ViewData["Title"] = "Book Staff";
+}
+
+<h1>Book staff</h1>
+
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+
+@* Step 1: Choose the event type *@
+@if (Model.UpcomingEvents.Count == 0)
+{
+    @* Sanity check, make sure there are events to choose from *@
+    <p class="text-muted">There are no upcoming events available for staff bookings.</p>
+}
+else
+{
+    @* Create dropdown with all current events *@
+    <form method="get" class="mb-4">
+        <div class="mb-3">
+            <label for="SelectedEventId" class="form-label">Upcoming event</label>
+            <select id="SelectedEventId" name="SelectedEventId" class="form-select">
+                <option value="">Select an event</option>
+                @foreach (var eventItem in Model.UpcomingEvents)
+                {
+                    <option value="@eventItem.EventId" selected="@(eventItem.EventId == Model.SelectedEventId)">
+                        @eventItem.Title — @eventItem.EventDate.ToString("g")
+                    </option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-outline-primary">Show eligible staff</button>
+    </form>
+}
+
+@* Step 2: Add staff to the event *@
+@* IF event is selected, create dropdown menu *@
+@if (Model.SelectedEvent is not null)
+{
+    <h2>Eligible staff for @Model.SelectedEvent.Title</h2>
+
+    @* Sanity check *@
+    @if (Model.EligibleStaff.Count == 0)
+    {
+        <p class="text-muted">All staff are already assigned to this event.</p>
+    }
+    else
+    {
+        <form method="post">
+            <input type="hidden" asp-for="SelectedEventId" />
+
+            @* Create list with check boxes *@
+            <div class="mb-3">
+                @foreach (var staff in Model.EligibleStaff)
+                {
+                    var staffName = $"{staff.FirstName} {staff.LastName}";
+                    <div class="form-check">
+                        @* Checkbox followed by Staff Details *@
+                        <input class="form-check-input" type="checkbox" id="staff-@staff.StaffId"
+                               name="SelectedStaffIds" value="@staff.StaffId"
+                               checked="@(Model.SelectedStaffIds.Contains(staff.StaffId))" />
+                        @* Display staff Role then Name, with a first aider tag if they have one *@
+                        <label class="form-check-label" for="staff-@staff.StaffId">
+                            @staff.Role — @staffName
+                            @if (staff.IsFirstAider)
+                            {
+                                <span class="badge text-bg-success">First Aider</span>
+                            }
+                        </label>
+                    </div>
+                }
+            </div>
+
+            <span asp-validation-for="SelectedStaffIds" class="text-danger"></span>
+            <button type="submit" class="btn btn-primary">Book selected staff</button>
+        </form>
+    }
+}
