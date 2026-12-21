@@ -23,6 +23,38 @@
         <dd class="col-sm-10">@Html.DisplayFor(model => model.Guest.IsAnonymised)</dd>
     </dl>
 </div>
+
+@* Lists the events each guest is booked into. *@
+<div>
+    <h4>Events</h4>
+    <hr />
+    @if (Model.Guest.GuestBookings is null || !Model.Guest.GuestBookings.Any())
+    {
+        <p class="text-muted">Not booked onto any events yet.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Attending?</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var booking in Model.Guest.GuestBookings)
+                {
+                    <tr>
+                        <td>@(booking.Event?.Title ?? "?")</td>
+                        <td>@(booking.Event?.EventDate.ToString("d") ?? "-")</td>
+                        <td>@(booking.IsAttending ? "Yes" : "No")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
 <div>
     <a asp-page="./Edit" asp-route-guestid="@Model.Guest.GuestId">Edit</a> |
     <a asp-page="./Index">Back to List</a>
