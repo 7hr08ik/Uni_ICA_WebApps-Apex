@@ -49,6 +49,10 @@ public class EditModel : PageModel
             return NotFound();
         }
 
+        // Date and type can't be changed once an event exists, so keep what's already stored.
+        Event.EventDate = existing.EventDate;
+        Event.EventTypeId = existing.EventTypeId;
+
         var venueChanged = existing.VenueCode != Event.VenueCode
                            || existing.EventDate != Event.EventDate;
 
