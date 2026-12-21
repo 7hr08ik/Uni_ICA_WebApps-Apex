@@ -107,6 +107,12 @@
                                     <button type="submit" class="btn btn-sm btn-outline-success">Mark attending</button>
                                 }
                             </form>
+                            @* Remove guest from this event. *@
+                            <form method="post" asp-page-handler="RemoveGuest" class="mt-2">
+                                <input type="hidden" name="eventid" value="@Model.Event.EventId" />
+                                <input type="hidden" name="guestid" value="@booking.GuestId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel booking</button>
+                            </form>
                         </td>
                     </tr>
                 }
@@ -131,6 +137,7 @@
                     <th>Staff member</th>
                     <th>Role</th>
                     <th>First aider</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -140,6 +147,14 @@
                         <td>@(staffing.Staff != null ? $"{staffing.Staff.FirstName} {staffing.Staff.LastName}" : "?")</td>
                         <td>@(staffing.Staff?.Role ?? "-")</td>
                         <td>@(staffing.Staff != null && staffing.Staff.IsFirstAider ? "Yes" : "-")</td>
+                        <td>
+                            @* Remove staff member from this event. *@
+                            <form method="post" asp-page-handler="RemoveStaff">
+                                <input type="hidden" name="eventid" value="@Model.Event.EventId" />
+                                <input type="hidden" name="staffid" value="@staffing.StaffId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                            </form>
+                        </td>
                     </tr>
                 }
             </tbody>

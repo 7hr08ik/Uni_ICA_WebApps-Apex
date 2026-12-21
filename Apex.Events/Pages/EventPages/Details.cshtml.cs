@@ -103,4 +103,32 @@ public class DetailsModel : PageModel
 
         return RedirectToPage("./Details", new { eventid });
     }
+
+    // Cancel a guest's booking by taking them off this event altogether.
+    public async Task<IActionResult> OnPostRemoveGuestAsync(int eventid, int guestid)
+    {
+        // Find the booking for this event and this guest — the two together pin down the row.
+        var booking = await _context.GuestBookings
+            .FirstOrDefaultAsync(b => b.EventId == eventid && b.GuestId == guestid);
+
+        // Remove the booking and save, then go back to the event so the list refreshes.
+        _context.GuestBookings.Remove(booking);
+        await _context.SaveChangesAsync();
+
+        return RedirectToPage("./Details", new { eventid });
+    }
+
+    // Take a staff member off this event by removing their staffing row.
+    public async Task<IActionResult> OnPostRemoveStaffAsync(int eventid, int staffid)
+    {
+        // Find the staffing row for this event and this staff member.
+        var staffing = await _context.Staffings
+            .FirstOrDefaultAsync(s => s.EventId == eventid && s.StaffId == staffid);
+
+        // Remove the row and save, then go back to the event so the list refreshes.
+        _context.Staffings.Remove(staffing);
+        await _context.SaveChangesAsync();
+
+        return RedirectToPage("./Details", new { eventid });
+    }
 }
