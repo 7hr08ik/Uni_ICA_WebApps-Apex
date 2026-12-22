@@ -21,7 +21,8 @@
             <th>@Html.DisplayNameFor(model => model.Events[0].EventTypeId)</th>
             <th>@Html.DisplayNameFor(model => model.Events[0].Title)</th>
             <th>Guests</th>
-            <th>@Html.DisplayNameFor(model => model.Events[0].ReservationReference)</th>
+            <th>Staff</th>
+            <th>Venue</th>
             <th>@Html.DisplayNameFor(model => model.Events[0].IsCancelled)</th>
             <th>First-Aid Warning</th>
             <th></th>
@@ -30,13 +31,24 @@
     <tbody>
 @foreach (var item in Model.Events) {
         @* Column Data *@
+        // Count guests and staff so we can check the ratio 10-to-1
+        var guestCount = item.GuestBookings?.Count(b => b.IsAttending) ?? 0;
+        var staffCount = item.Staffings?.Count() ?? 0;
             <tr>
             <td>@Html.DisplayFor(model => item.EventDate)</td>
             <td>@Html.DisplayFor(model => item.EventTypeId)</td>
             <td>@Html.DisplayFor(model => item.Title)</td>
             @* List taken from GuestBookings that are tagged as IsAttending *@
-            <td>@(item.GuestBookings?.Count(booking => booking.IsAttending) ?? 0)</td>
-            <td>@Html.DisplayFor(model => item.ReservationReference)</td>
+            <td>@guestCount</td>
+            <td>
+                @staffCount
+                @* Flag events that miss the 10-to-1 safety ratio. *@
+                @if (!item.IsCancelled && guestCount > staffCount * 10)
+                {
+                        <span class="text-danger">⚠ Not Enough Staff ⚠</span>
+                }
+            </td>
+            <td>@Html.DisplayFor(model => item.VenueCode)</td>
             <td>@Html.DisplayFor(model => item.IsCancelled)</td>
             @* Display a tick, if there is no first aider available *@
             <td>
