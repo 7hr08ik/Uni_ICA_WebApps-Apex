@@ -1,8 +1,8 @@
+using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
-using Apex.Events.Services;
 
 namespace Apex.Events.Pages.EventPages;
 
@@ -60,6 +60,13 @@ public class SoftDeleteModel : PageModel
 
             // Soft delete: keep the row, mark it cancelled.
             ev.IsCancelled = true;
+
+            // Remove the staff as well. Take them off the cancelled event.
+            var staffingsToRemove = await _context.Staffings
+                .Where(staffing => staffing.EventId == ev.EventId)
+                .ToListAsync();
+            _context.Staffings.RemoveRange(staffingsToRemove);
+
             await _context.SaveChangesAsync();
         }
 
