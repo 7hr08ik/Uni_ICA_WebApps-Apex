@@ -1,7 +1,7 @@
+using Apex.Events.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
 
 namespace Apex.Events.Pages.GuestPages;
 
@@ -38,6 +38,15 @@ public class EditModel : PageModel
         if (!ModelState.IsValid)
         {
             return Page();
+        }
+
+        // If the "anonymise" box is ticked, strip the guest's personal details.
+        if (Guest.IsAnonymised)
+        {
+            Guest.FirstName = "Anonymised";
+            Guest.LastName = $"Guest {Guest.GuestId}";
+            Guest.Email = null;
+            Guest.Phone = null;
         }
 
         _context.Attach(Guest).State = EntityState.Modified;
