@@ -71,8 +71,8 @@ public class BookModel : PageModel
             await _context.SaveChangesAsync();
         }
 
-        // Show the selected Events Details page, for verification
-        return RedirectToPage("/EventPages/Details", new { eventid = eventId });
+        // After guests are booked go straight to staff booking.
+        return RedirectToPage("/StaffPages/Book", new { SelectedEventId = eventId });
     }
 
     // Helper function

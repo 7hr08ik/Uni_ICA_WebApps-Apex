@@ -145,6 +145,7 @@ public class CreateModel : PageModel
         _context.Events.Add(Event);
         await _context.SaveChangesAsync();
 
-        return RedirectToPage("./Index");
+        // After creating an event goto guest booking, with the new event already picked.
+        return RedirectToPage("/GuestPages/Book", new { SelectedEventId = Event.EventId });
     }
 }
