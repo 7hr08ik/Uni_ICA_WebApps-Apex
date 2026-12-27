@@ -121,7 +121,7 @@ public class CreateModel : PageModel
             VenueError = "Could not reserve the venue via the Venues API. The event was created without a reservation.";
         }
 
-        // After creating an event goto guest booking, with the new event already picked.
-        return RedirectToPage("/GuestPages/Book", new { SelectedEventId = Event.EventId });
+        // After creating an event goto food booking, with the new event already picked.
+        return RedirectToPage("/FoodBookingPages/Create", new { EventId = Event.EventId });
     }
 }
