@@ -5,12 +5,10 @@
     ViewData["Title"] = "Food Bookings";
 }
 
-<h1>Food Bookings</h1>
+<h1 class="text-center">Food Bookings</h1>
 
-<p><a asp-page="/Index">Home</a></p>
-
-<p>
-    <a asp-page="Create">Create New</a>
+<p class="text-center">
+    <a asp-page="Create" class="btn btn-primary">Create New</a>
 </p>
 
 @if (Model.CateringError != null)

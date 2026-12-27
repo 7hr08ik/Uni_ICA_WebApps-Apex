@@ -5,9 +5,11 @@
     ViewData["Title"] = "Menus";
 }
 
-<h1>Menus</h1>
+<h1 class="text-center">Menus</h1>
 
-<p><a asp-page="/Index">Home</a></p>
+<p class="text-center">
+    <a asp-page="/Index" class="btn btn-primary">Home</a>
+</p>
 
 @if (Model.CateringError != null)
 {
@@ -28,7 +30,22 @@
             <tr>
                 <td>@m.MenuId</td>
                 <td>@m.MenuName</td>
-                <td>@m.Items.Count</td>
+                @* Created a new column for displaying the menu items *@
+                <td>
+                    @if (m.Items.Count == 0)
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                    else
+                    {
+                        <ul class="mb-0">
+                            @foreach (var item in m.Items)
+                            {
+                                <li>@item.Description</li>
+                            }
+                        </ul>
+                    }
+                </td>
             </tr>
         }
     </tbody>
