@@ -1,17 +1,17 @@
+using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
 
 namespace Apex.Events.Pages.StaffPages;
 
 public class CreateModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly StaffService _staffService;
 
-    public CreateModel(EventsDbContext context)
+    public CreateModel(StaffService staffService)
     {
-        _context = context;
+        _staffService = staffService;
     }
 
     public IActionResult OnGet()
@@ -30,8 +30,7 @@ public class CreateModel : PageModel
             return Page();
         }
 
-        _context.Staff.Add(Staff);
-        await _context.SaveChangesAsync();
+        await _staffService.CreateStaff(Staff);
 
         return RedirectToPage("./Index");
     }

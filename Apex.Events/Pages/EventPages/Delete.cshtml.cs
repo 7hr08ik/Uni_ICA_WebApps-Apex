@@ -1,20 +1,17 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 using Apex.Events.Data;
 using Apex.Events.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Apex.Events.Pages.EventPages;
 
 public class DeleteModel : PageModel
 {
-    private readonly EventsDbContext _context;
-    private readonly VenuesService _venuesService;
+    private readonly EventService _eventService;
 
-    public DeleteModel(EventsDbContext context, VenuesService venuesService)
+    public DeleteModel(EventService eventService)
     {
-        _context = context;
-        _venuesService = venuesService;
+        _eventService = eventService;
     }
 
     [BindProperty]
@@ -27,7 +24,7 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var ev = await _context.Events.FirstOrDefaultAsync(m => m.EventId == eventid);
+        var ev = await _eventService.GetEventById(eventid.Value);
         if (ev is null)
         {
             return NotFound();
@@ -47,20 +44,8 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var ev = await _context.Events.FindAsync(eventid);
-        if (ev != null)
-        {
-            Event = ev;
-
-            // Free the venue reservation via the Venues API.
-            if (!string.IsNullOrWhiteSpace(ev.ReservationReference))
-            {
-                await _venuesService.DeleteReservationAsync(ev.ReservationReference);
-            }
-
-            _context.Events.Remove(Event);
-            await _context.SaveChangesAsync();
-        }
+        // The service removes the reservation and removes the row
+        await _eventService.HardDeleteEvent(eventid.Value);
 
         return RedirectToPage("./Index");
     }

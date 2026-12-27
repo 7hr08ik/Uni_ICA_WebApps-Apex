@@ -1,16 +1,17 @@
+using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
 
 namespace Apex.Events.Pages.StaffPages;
 
 public class DetailsModel : PageModel
 {
-    private readonly EventsDbContext _context;
-    public DetailsModel(EventsDbContext context)
+    private readonly StaffService _staffService;
+
+    public DetailsModel(StaffService staffService)
     {
-        _context = context;
+        _staffService = staffService;
     }
 
     public Staff Staff { get; set; } = default!;
@@ -26,10 +27,7 @@ public class DetailsModel : PageModel
         }
 
         // Bring in each staffing row and the event behind it, so we can show what's coming up.
-        var staff = await _context.Staff
-            .Include(s => s.Staffings)
-                .ThenInclude(st => st.Event)
-            .FirstOrDefaultAsync(m => m.StaffId == staffid);
+        var staff = await _staffService.GetStaffAssignments(staffid.Value);
         if (staff is null)
         {
             return NotFound();
@@ -39,7 +37,6 @@ public class DetailsModel : PageModel
             Staff = staff;
         }
 
-        // Keep just the assignments that are still to come — a future date and not cancelled.
         UpcomingAssignments = Staff.Staffings
             .Where(st => st.Event != null && st.Event.EventDate >= DateTime.Today && !st.Event.IsCancelled)
             .OrderBy(st => st.Event!.EventDate)

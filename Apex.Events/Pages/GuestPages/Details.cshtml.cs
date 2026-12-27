@@ -1,28 +1,28 @@
 using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace Apex.Events.Pages.GuestPages;
 
 public class DetailsModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly GuestService _guestService;
 
-    public DetailsModel(EventsDbContext context)
+    public DetailsModel(GuestService guestService)
     {
-        _context = context;
+        _guestService = guestService;
     }
 
     public Guest Guest { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int? guestid)
     {
-        // List guest's bookings and the events
-        var guest = await _context.Guests
-            .Include(g => g.GuestBookings)
-            .ThenInclude(b => b.Event)
-            .FirstOrDefaultAsync(m => m.GuestId == guestid); // Copilot fixed an error by adding FirstOrDefaultAsync
+        // List guest's bookings and the events they booked.
+        var guest = guestid.HasValue
+            ? await _guestService.GetGuestBookings(guestid.Value)
+            : null; // A missing id matches no guest
+
         if (guest is null)
         {
             return NotFound();

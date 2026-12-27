@@ -1,17 +1,17 @@
+using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
 
 namespace Apex.Events.Pages.EventPages;
 
 public class IndexModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly EventService _eventService;
 
-    public IndexModel(EventsDbContext context)
+    public IndexModel(EventService eventService)
     {
-        _context = context;
+        _eventService = eventService;
     }
 
     // Create a new list of all the Events
@@ -21,10 +21,6 @@ public class IndexModel : PageModel
     public async Task OnGetAsync()
     {
         // Calculate the number off guests attending.
-        Events = await _context.Events
-            .Include(eventItem => eventItem.GuestBookings)
-            .Include(eventItem => eventItem.Staffings!)
-                .ThenInclude(staffing => staffing.Staff)
-            .ToListAsync();
+        Events = await _eventService.GetAllEventsWithBookingsAsync();
     }
 }

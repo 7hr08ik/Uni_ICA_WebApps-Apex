@@ -1,7 +1,7 @@
 using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace Apex.Events.Pages.GuestPages;
 
@@ -10,31 +10,36 @@ namespace Apex.Events.Pages.GuestPages;
 /// </summary>
 public class BookModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly EventService _eventService;
+    private readonly GuestService _guestService;
 
-    public BookModel(EventsDbContext context)
+    public BookModel(EventService eventService, GuestService guestService)
     {
-        _context = context;
+        _eventService = eventService;
+        _guestService = guestService;
     }
 
     // Create variables
     [BindProperty(SupportsGet = true)]
     public int? SelectedEventId { get; set; }
+
     [BindProperty]
     public List<int> SelectedGuestIds { get; set; } = new();
-    public List<Event> UpcomingEvents { get; set; } = new();
-    public List<Guest> EligibleGuests { get; set; } = new();
 
-    public Event? SelectedEvent => UpcomingEvents.FirstOrDefault(eventItem => eventItem.EventId == SelectedEventId);
+    public IList<Event> UpcomingEvents { get; set; } = default!;
 
-    // Main page loop
+    public IList<Guest> EligibleGuests { get; set; } = default!;
+
+    // The event the user picked, from the upcoming list.
+    public Event? SelectedEvent => UpcomingEvents.FirstOrDefault(e => e.EventId == SelectedEventId);
+
     public async Task OnGetAsync()
     {
         // Fetch the upcoming events and the eligible guests for the chosen event.
         await GetData();
 
-        // Sanity Check: the chosen event must still be upcoming and active.
-        if (SelectedEventId.HasValue && SelectedEvent == null)
+        // Sanity check: the chosen event must still be upcoming and active.
+        if (SelectedEventId.HasValue && SelectedEvent is null)
         {
             ModelState.AddModelError(nameof(SelectedEventId), "Select an upcoming, active event.");
         }
@@ -44,34 +49,18 @@ public class BookModel : PageModel
     {
         // Variables
         var eventId = SelectedEventId.Value;
-        var selectedGuestIds = SelectedGuestIds.ToList();
-        var alreadyBookedGuestIds = await _context.GuestBookings // Filter out any guests already booked for this event.
-            .Where(booking => booking.EventId == eventId && selectedGuestIds.Contains(booking.GuestId))
-            .Select(booking => booking.GuestId)
-            .ToListAsync();
-        var guestIdsToBook = selectedGuestIds.Except(alreadyBookedGuestIds).ToList();
 
-        // Sanity Check: at least one guest must be ticked.
-        if (SelectedGuestIds.Count == 0)
+        // The service books the selected guests onto the event, filtering out anyone already
+        // booked for it (the dedupe rule), and reports whether nothing was ticked.
+        var result = await _guestService.BookGuests(eventId, SelectedGuestIds);
+        if (result.NoneSelected)
         {
             ModelState.AddModelError(nameof(SelectedGuestIds), "Select at least one guest to book.");
             await GetData();
             return Page();
         }
 
-        // Book the selected guests.
-        if (guestIdsToBook.Count > 0)
-        {
-            _context.GuestBookings.AddRange(guestIdsToBook.Select(guestId => new GuestBooking
-            {
-                EventId = eventId,
-                GuestId = guestId,
-                IsAttending = false
-            }));
-            await _context.SaveChangesAsync();
-        }
-
-        // After guests are booked go straight to staff booking.
+        // Hand over to the staff attendance page for this event.
         return RedirectToPage("/StaffPages/Book", new { SelectedEventId = eventId });
     }
 
@@ -79,26 +68,16 @@ public class BookModel : PageModel
     // Fetch the upcoming events, then the guests not yet booked for the chosen event.
     private async Task GetData()
     {
-        UpcomingEvents = await _context.Events
-            .AsNoTracking()
-            .Where(eventItem => eventItem.EventDate >= DateTime.Today && !eventItem.IsCancelled)
-            .OrderBy(eventItem => eventItem.EventDate)
-            .ToListAsync();
+        // Upcoming, active events to book onto.
+        UpcomingEvents = await _eventService.GetUpcomingEvents();
 
         var selectedEvent = SelectedEvent;
-
-        // Add check to fix warning on line 99
-        if (selectedEvent == null)
+        if (selectedEvent is null)
         {
             return;
         }
 
-        EligibleGuests = await _context.Guests
-            .AsNoTracking()
-            .Where(guest => !_context.GuestBookings.Any(booking =>
-                booking.EventId == selectedEvent.EventId && booking.GuestId == guest.GuestId))
-            .OrderBy(guest => guest.LastName)
-            .ThenBy(guest => guest.FirstName)
-            .ToListAsync();
+        // Guests not already booked for the selected event.
+        EligibleGuests = await _guestService.GetEligibleGuests(selectedEvent.EventId);
     }
 }

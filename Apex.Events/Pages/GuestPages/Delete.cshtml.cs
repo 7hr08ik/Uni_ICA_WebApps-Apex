@@ -1,17 +1,17 @@
+using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using Apex.Events.Data;
 
 namespace Apex.Events.Pages.GuestPages;
 
 public class DeleteModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly GuestService _guestService;
 
-    public DeleteModel(EventsDbContext context)
+    public DeleteModel(GuestService guestService)
     {
-        _context = context;
+        _guestService = guestService;
     }
 
     [BindProperty]
@@ -24,7 +24,7 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var guest = await _context.Guests.FirstOrDefaultAsync(m => m.GuestId == guestid);
+        var guest = await _guestService.GetGuestById(guestid.Value);
         if (guest is null)
         {
             return NotFound();
@@ -44,13 +44,9 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var guest = await _context.Guests.FindAsync(guestid);
-        if (guest != null)
-        {
-            Guest = guest;
-            _context.Guests.Remove(Guest);
-            await _context.SaveChangesAsync();
-        }
+        // Hard-delete: the guest's bookings cascade with the row. Redirects either way,
+        // exactly as at baseline.
+        await _guestService.DeleteGuestAsync(guestid.Value);
 
         return RedirectToPage("./Index");
     }

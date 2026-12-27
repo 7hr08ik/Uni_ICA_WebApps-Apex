@@ -1,17 +1,17 @@
 using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace Apex.Events.Pages.GuestPages;
 
 public class EditModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly GuestService _guestService;
 
-    public EditModel(EventsDbContext context)
+    public EditModel(GuestService guestService)
     {
-        _context = context;
+        _guestService = guestService;
     }
 
     [BindProperty]
@@ -24,12 +24,16 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        var guest = await _context.Guests.FirstOrDefaultAsync(m => m.GuestId == guestid);
+        var guest = await _guestService.GetGuestById(guestid.Value);
         if (guest is null)
         {
             return NotFound();
         }
-        Guest = guest;
+        else
+        {
+            Guest = guest;
+        }
+
         return Page();
     }
 
@@ -40,38 +44,13 @@ public class EditModel : PageModel
             return Page();
         }
 
-        // If the "anonymise" box is ticked, strip the guest's personal details.
-        if (Guest.IsAnonymised)
+        // The service anonymises first when the "anonymise" box is ticked 
+        var outcome = await _guestService.UpdateGuest(Guest);
+        if (outcome == GuestEditOutcome.GuestNotFound)
         {
-            Guest.FirstName = "Anonymised";
-            Guest.LastName = $"Guest {Guest.GuestId}";
-            Guest.Email = null;
-            Guest.Phone = null;
-        }
-
-        _context.Attach(Guest).State = EntityState.Modified;
-
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!GuestExists(Guest.GuestId))
-            {
-                return NotFound();
-            }
-            else
-            {
-                throw;
-            }
+            return NotFound();
         }
 
         return RedirectToPage("./Index");
-    }
-
-    private bool GuestExists(int guestid)
-    {
-        return _context.Guests.Any(e => e.GuestId == guestid);
     }
 }

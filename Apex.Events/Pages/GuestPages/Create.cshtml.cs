@@ -1,4 +1,5 @@
 using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -6,11 +7,11 @@ namespace Apex.Events.Pages.GuestPages;
 
 public class CreateModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly GuestService _guestService;
 
-    public CreateModel(EventsDbContext context)
+    public CreateModel(GuestService guestService)
     {
-        _context = context;
+        _guestService = guestService;
     }
 
     public IActionResult OnGet()
@@ -28,18 +29,9 @@ public class CreateModel : PageModel
             return Page();
         }
 
-        _context.Guests.Add(Guest);
-        await _context.SaveChangesAsync();
-
-        // Same anonymising step as Edit.
-        if (Guest.IsAnonymised)
-        {
-            Guest.FirstName = "Anonymised";
-            Guest.LastName = $"Guest {Guest.GuestId}";
-            Guest.Email = null;
-            Guest.Phone = null;
-            await _context.SaveChangesAsync();
-        }
+        // The service saves the guest, when the "anonymise" box is ticked it strips the
+        // personal details and saves again
+        await _guestService.CreateGuest(Guest);
 
         return RedirectToPage("./Index");
     }

@@ -3,19 +3,23 @@ using Apex.Events.Dtos;
 using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace Apex.Events.Pages.EventPages;
 
 public class DetailsModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly EventService _eventService;
+    private readonly GuestService _guestService;
+    private readonly StaffService _staffService;
     private readonly VenuesService _venuesService;
     private readonly CateringService _cateringService;
 
-    public DetailsModel(EventsDbContext context, VenuesService venuesService, CateringService cateringService)
+    public DetailsModel(EventService eventService, GuestService guestService, StaffService staffService,
+        VenuesService venuesService, CateringService cateringService)
     {
-        _context = context;
+        _eventService = eventService;
+        _guestService = guestService;
+        _staffService = staffService;
         _venuesService = venuesService;
         _cateringService = cateringService;
     }
@@ -41,7 +45,7 @@ public class DetailsModel : PageModel
             return NotFound();
         }
 
-        var ev = await _context.Events.FirstOrDefaultAsync(m => m.EventId == eventid);
+        var ev = await _eventService.GetEventById(eventid.Value);
         if (ev is null)
         {
             return NotFound();
@@ -49,17 +53,9 @@ public class DetailsModel : PageModel
 
         Event = ev;
 
-        GuestBookings = await _context.GuestBookings
-            .Include(b => b.Guest)
-            .Where(b => b.EventId == eventid)
-            .OrderBy(b => b.Guest!.LastName)
-            .ThenBy(b => b.Guest!.FirstName)
-            .ToListAsync();
+        GuestBookings = await _eventService.GetEventGuests(eventid.Value);
 
-        Staffings = await _context.Staffings
-            .Include(s => s.Staff)
-            .Where(s => s.EventId == eventid)
-            .ToListAsync();
+        Staffings = await _eventService.GetEventStaffing(eventid.Value);
 
         if (!string.IsNullOrWhiteSpace(ev.ReservationReference))
         {
@@ -88,18 +84,12 @@ public class DetailsModel : PageModel
     // Asked copilot for help creating a toggleable button.
     public async Task<IActionResult> OnPostMarkAttendanceAsync(int eventid, int guestid, bool isAttending)
     {
-        // Bookings have no ID of their own, so the event + guest pair is what locates the row.
-        // Looking it up by both keys also means this can only edit a booking that really exists.
-        var booking = await _context.GuestBookings
-            .FirstOrDefaultAsync(b => b.EventId == eventid && b.GuestId == guestid);
-
-        if (booking is null)
+        // Bookings have no ID of their own, so the event + guest pair is used
+        var outcome = await _guestService.RegisterAttendance(eventid, guestid, isAttending);
+        if (outcome == GuestBookingOutcome.BookingNotFound)
         {
             return NotFound();
         }
-
-        booking.IsAttending = isAttending;
-        await _context.SaveChangesAsync();
 
         return RedirectToPage("./Details", new { eventid });
     }
@@ -107,13 +97,8 @@ public class DetailsModel : PageModel
     // Cancel a guest's booking by taking them off this event altogether.
     public async Task<IActionResult> OnPostRemoveGuestAsync(int eventid, int guestid)
     {
-        // Find the booking for this event and this guest — the two together pin down the row.
-        var booking = await _context.GuestBookings
-            .FirstOrDefaultAsync(b => b.EventId == eventid && b.GuestId == guestid);
-
-        // Remove the booking and save, then go back to the event so the list refreshes.
-        _context.GuestBookings.Remove(booking);
-        await _context.SaveChangesAsync();
+        // The service removes the booking; then go back to the event so the list refreshes.
+        await _guestService.CancelBooking(eventid, guestid);
 
         return RedirectToPage("./Details", new { eventid });
     }
@@ -121,13 +106,8 @@ public class DetailsModel : PageModel
     // Take a staff member off this event by removing their staffing row.
     public async Task<IActionResult> OnPostRemoveStaffAsync(int eventid, int staffid)
     {
-        // Find the staffing row for this event and this staff member.
-        var staffing = await _context.Staffings
-            .FirstOrDefaultAsync(s => s.EventId == eventid && s.StaffId == staffid);
-
-        // Remove the row and save, then go back to the event so the list refreshes.
-        _context.Staffings.Remove(staffing);
-        await _context.SaveChangesAsync();
+        // The service removes the staffing row; then go back to the event so the list refreshes.
+        await _staffService.RemoveAssignment(eventid, staffid);
 
         return RedirectToPage("./Details", new { eventid });
     }

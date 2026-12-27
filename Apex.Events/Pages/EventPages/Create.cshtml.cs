@@ -11,13 +11,13 @@ namespace Apex.Events.Pages.EventPages;
 /// </summary>
 public class CreateModel : PageModel
 {
-    private readonly EventsDbContext _context;
     private readonly VenuesService _venuesService;
+    private readonly EventService _eventService;
 
-    public CreateModel(EventsDbContext context, VenuesService venuesService)
+    public CreateModel(VenuesService venuesService, EventService eventService)
     {
-        _context = context;
         _venuesService = venuesService;
+        _eventService = eventService;
     }
 
     // Create variables
@@ -34,8 +34,6 @@ public class CreateModel : PageModel
     public DateTime? SelectedMonth { get; set; }
     [BindProperty(SupportsGet = true)]
     public DateTime? SelectedEventDate { get; set; }
-    private static readonly DateTime DateSearchStart = DateTime.Today;
-    private static readonly DateTime DateSearchEnd = DateTime.Today.AddMonths(24);
 
     // Main page loop
     public async Task OnGetAsync()
@@ -57,8 +55,8 @@ public class CreateModel : PageModel
             return;
         }
 
-        // Fetch all availability for the chosen type.
-        var availability = await _venuesService.GetAvailabilityAsync(SelectedEventTypeId, DateSearchStart, DateSearchEnd) ?? new();
+        // Fetch all availabile venues for the chosen type.
+        var availability = await _eventService.GetVenueAvailability(SelectedEventTypeId);
         AvailableVenues = availability
             .GroupBy(a => a.Code.Trim())
             .Select(group => group.First())
@@ -115,35 +113,13 @@ public class CreateModel : PageModel
             return Page();
         }
 
-        // Reserve the venue via the Venues API. If Venues is unavailable,
-        // proceed without a reference (graceful degradation).
-        if (!string.IsNullOrWhiteSpace(Event.VenueCode) && Event.EventDate != default)
+        // Reserve the venue via the Venues API. 
+        // If Venues is unavailable print error.
+        var result = await _eventService.CreateEvent(Event);
+        if (result.ReservationFailed)
         {
-            // Venues stores availability with a time component and rejects anything but an
-            // exact datetime match, so reserve the earliest slot on the event date.
-            var availability = await _venuesService.GetAvailabilityAsync(Event.EventTypeId, Event.EventDate, Event.EventDate.AddDays(14));
-            var match = availability?.Where(a => a.Code.Trim() == Event.VenueCode && a.Date.Date == Event.EventDate.Date)
-                .OrderBy(a => a.Date)
-                .FirstOrDefault();
-            var availabilityDate = match?.Date ?? Event.EventDate;
-
-            var reservation = await _venuesService.CreateReservationAsync(new Apex.Events.Dtos.ReservationPostDto
-            {
-                EventDate = availabilityDate,
-                VenueCode = Event.VenueCode
-            });
-            if (reservation is not null)
-            {
-                Event.ReservationReference = reservation.Reference;
-            }
-            else
-            {
-                VenueError = "Could not reserve the venue via the Venues API. The event was created without a reservation.";
-            }
+            VenueError = "Could not reserve the venue via the Venues API. The event was created without a reservation.";
         }
-
-        _context.Events.Add(Event);
-        await _context.SaveChangesAsync();
 
         // After creating an event goto guest booking, with the new event already picked.
         return RedirectToPage("/GuestPages/Book", new { SelectedEventId = Event.EventId });

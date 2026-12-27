@@ -1,23 +1,23 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 using Apex.Events.Data;
+using Apex.Events.Services;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Apex.Events.Pages.StaffPages;
 
 public class IndexModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly StaffService _staffService;
 
-    public IndexModel(EventsDbContext context)
+    public IndexModel(StaffService staffService)
     {
-        _context = context;
+        _staffService = staffService;
     }
 
     public IList<Staff> Staff { get; set; } = default!;
 
     public async Task OnGetAsync()
     {
-        Staff = await _context.Staff.ToListAsync();
+        // Every staff member, for the table view.
+        Staff = await _staffService.GetAllStaff();
     }
 }

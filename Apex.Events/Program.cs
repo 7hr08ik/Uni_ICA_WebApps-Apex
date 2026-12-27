@@ -20,7 +20,12 @@ var cateringBaseUrl = builder.Configuration["Services:CateringApi"] ?? throw new
 builder.Services.AddHttpClient<Apex.Events.Services.VenuesService>(client => client.BaseAddress = new Uri(venuesBaseUrl));
 builder.Services.AddHttpClient<Apex.Events.Services.CateringService>(client => client.BaseAddress = new Uri(cateringBaseUrl));
 
-// Defaults
+// Add new services for business logic
+builder.Services.AddScoped<Apex.Events.Services.EventService>();
+builder.Services.AddScoped<Apex.Events.Services.GuestService>();
+builder.Services.AddScoped<Apex.Events.Services.StaffService>();
+
+// Default from the scaffold
 builder.Services.AddOpenApi();
 
 var app = builder.Build();

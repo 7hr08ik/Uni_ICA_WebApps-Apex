@@ -1,7 +1,7 @@
 using Apex.Events.Data;
+using Apex.Events.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace Apex.Events.Pages.StaffPages;
 
@@ -10,11 +10,13 @@ namespace Apex.Events.Pages.StaffPages;
 /// </summary>
 public class BookModel : PageModel
 {
-    private readonly EventsDbContext _context;
+    private readonly EventService _eventService;
+    private readonly StaffService _staffService;
 
-    public BookModel(EventsDbContext context)
+    public BookModel(EventService eventService, StaffService staffService)
     {
-        _context = context;
+        _eventService = eventService;
+        _staffService = staffService;
     }
 
     // Create variables
@@ -51,34 +53,16 @@ public class BookModel : PageModel
         }
 
         var eventId = SelectedEventId.Value;
-        // Check that the selected staff members actually exist.
-        var selectedStaffIds = SelectedStaffIds.Distinct().ToList();
-        // Filter out any staff already assigned to this event.
-        var alreadyAssignedStaffIds = await _context.Staffings
-            .Where(staffing => staffing.EventId == eventId && selectedStaffIds.Contains(staffing.StaffId))
-            .Select(staffing => staffing.StaffId)
-            .ToListAsync();
-        var staffIdsToBook = selectedStaffIds.Except(alreadyAssignedStaffIds).ToList();
 
-        // Sanity Check: at least one staff member must be ticked.
-        if (SelectedStaffIds.Count == 0)
+        // The service de-duplicates the selection, filters out any staff already assigned to
+        // this event and books the rest
+        var result = await _staffService.AssignStaff(eventId, SelectedStaffIds);
+        if (result.NoneSelected)
         {
+            // Sanity Check: at least one staff member must be ticked.
             ModelState.AddModelError(nameof(SelectedStaffIds), "Select at least one staff member to book.");
             await GetData();
             return Page();
-        }
-
-        // Book the remaining staff. The unique (EventId, StaffId) key can still be hit
-        // if someone assigns the same staff member at the same moment, so catch that race.
-        if (staffIdsToBook.Count > 0)
-        {
-            _context.Staffings.AddRange(staffIdsToBook.Select(staffId => new Staffing
-            {
-                EventId = eventId,
-                StaffId = staffId
-            }));
-
-            await _context.SaveChangesAsync();
         }
 
         return RedirectToPage("/EventPages/Details", new { eventid = eventId });
@@ -88,11 +72,7 @@ public class BookModel : PageModel
     // and not marked as unavailable.
     private async Task GetData()
     {
-        UpcomingEvents = await _context.Events
-            .AsNoTracking()
-            .Where(eventItem => eventItem.EventDate >= DateTime.Today && !eventItem.IsCancelled)
-            .OrderBy(eventItem => eventItem.EventDate)
-            .ToListAsync();
+        UpcomingEvents = await _eventService.GetUpcomingEvents();
 
         var selectedEvent = SelectedEvent;
         if (selectedEvent == null)
@@ -100,13 +80,6 @@ public class BookModel : PageModel
             return;
         }
 
-        EligibleStaff = await _context.Staff
-            .AsNoTracking()
-            .Where(staff => !staff.IsUnavailable && !_context.Staffings.Any(staffing =>
-                staffing.EventId == selectedEvent.EventId && staffing.StaffId == staff.StaffId))
-            .OrderBy(staff => staff.Role)
-            .ThenBy(staff => staff.LastName)
-            .ThenBy(staff => staff.FirstName)
-            .ToListAsync();
+        EligibleStaff = await _staffService.GetEligibleStaff(selectedEvent.EventId);
     }
 }
