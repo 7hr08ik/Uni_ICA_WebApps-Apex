@@ -21,8 +21,17 @@ public class CreateModel : PageModel
     [BindProperty]
     public FoodBookingDto FoodBooking { get; set; } = new();
 
+    [BindProperty(SupportsGet = true)]
+    public int? EventId { get; set; }
+
     public async Task OnGetAsync()
     {
+        // When arriving straight from event creation, pre-fill the client reference.
+        if (EventId.HasValue)
+        {
+            FoodBooking.ClientReferenceId = EventId.Value;
+        }
+
         Menus = await _cateringService.GetMenusAsync() ?? new();
         if (Menus.Count == 0)
         {
@@ -47,6 +56,8 @@ public class CreateModel : PageModel
         }
 
         SuccessMessage = $"Food booking created with id {created.FoodBookingId}.";
-        return RedirectToPage("./Index");
+
+        // Move to guest booking, with the EventId already picked.
+        return RedirectToPage("/GuestPages/Book", new { SelectedEventId = FoodBooking.ClientReferenceId });
     }
 }

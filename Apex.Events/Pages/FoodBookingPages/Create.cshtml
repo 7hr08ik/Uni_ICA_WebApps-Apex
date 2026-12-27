@@ -7,8 +7,6 @@
 
 <h1>Create Food Booking</h1>
 
-<p><a asp-page="/Index">Home</a></p>
-
 <form method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     @if (Model.CateringError != null)
@@ -16,18 +14,18 @@
         <div class="alert alert-warning">@Model.CateringError</div>
     }
     <div class="form-group">
-        <label asp-for="FoodBooking.ClientReferenceId" class="control-label"></label>
+        <label asp-for="FoodBooking.ClientReferenceId" class="control-label">Event ID</label>
         <input asp-for="FoodBooking.ClientReferenceId" class="form-control" type="number" />
         <span asp-validation-for="FoodBooking.ClientReferenceId" class="text-danger"></span>
         <small class="text-muted">Normally the EventId.</small>
     </div>
     <div class="form-group">
-        <label asp-for="FoodBooking.NumberOfGuests" class="control-label"></label>
+        <label asp-for="FoodBooking.NumberOfGuests" class="control-label">No. of Guests</label>
         <input asp-for="FoodBooking.NumberOfGuests" class="form-control" type="number" />
         <span asp-validation-for="FoodBooking.NumberOfGuests" class="text-danger"></span>
     </div>
     <div class="form-group">
-        <label asp-for="FoodBooking.MenuId" class="control-label"></label>
+        <label asp-for="FoodBooking.MenuId" class="control-label">Chosen Menu ID</label>
         <select asp-for="FoodBooking.MenuId" class="form-control">
             <option value="">-- Select menu --</option>
             @foreach (var m in Model.Menus)
