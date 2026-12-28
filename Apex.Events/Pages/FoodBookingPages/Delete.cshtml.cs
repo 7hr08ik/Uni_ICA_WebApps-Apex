@@ -50,4 +50,4 @@ public class DeleteModel : PageModel
 
         return RedirectToPage("./Index");
     }
-}
+}
