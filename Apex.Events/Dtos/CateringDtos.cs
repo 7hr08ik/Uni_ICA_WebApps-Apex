@@ -24,4 +24,11 @@ namespace Apex.Events.Dtos
         public int NumberOfGuests { get; set; }
         public int MenuId { get; set; }
     }
+
+    // Matches JSON from POST api/MenuFoodItems (MenuFoodItem: MenuId, FoodItemId)
+    public class MenuFoodItemDto
+    {
+        public int MenuId { get; set; }
+        public int FoodItemId { get; set; }
+    }
 }
