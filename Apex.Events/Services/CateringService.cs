@@ -91,6 +91,34 @@ public class CateringService
         }
     }
 
+    // Create a menu-food item association by sending a POST request to the API
+    public async Task<bool> CreateMenuFoodItemAsync(MenuFoodItemDto menuFoodItem)
+    {
+        try
+        {
+            var response = await _httpClient.PostAsJsonAsync("api/MenuFoodItems", menuFoodItem);
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+    }
+
+    // Delete a menu-food item association by sending a DELETE request to the API
+    public async Task<bool> DeleteMenuFoodItemAsync(int menuId, int foodItemId)
+    {
+        try
+        {
+            var response = await _httpClient.DeleteAsync($"api/MenuFoodItems/{menuId}/{foodItemId}");
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+    }
+
     // Get all food items from the API
     public async Task<List<FoodItemDto>?> GetFoodItemsAsync()
     {
