@@ -162,6 +162,20 @@ public class CateringService
     }
 
     // Update an existing food booking by sending a PUT request to the API
+    public async Task<bool> UpdateFoodBookingAsync(int foodBookingId, FoodBookingDto booking)
+    {
+        try
+        {
+            var response = await _httpClient.PutAsJsonAsync($"api/FoodBookings/{foodBookingId}", booking);
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+    }
+
+    // Delete a food booking by sending a DELETE request to the API
     public async Task<bool> DeleteFoodBookingAsync(int foodBookingId)
     {
         try

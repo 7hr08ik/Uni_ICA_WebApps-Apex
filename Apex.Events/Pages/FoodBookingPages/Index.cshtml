@@ -23,6 +23,7 @@
             <th>Client reference</th>
             <th>Number of guests</th>
             <th>Menu id</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -33,6 +34,10 @@
                 <td>@b.ClientReferenceId</td>
                 <td>@b.NumberOfGuests</td>
                 <td>@b.MenuId</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-foodBookingId="@b.FoodBookingId">Edit</a> |
+                    <a asp-page="./Delete" asp-route-foodBookingId="@b.FoodBookingId">Delete</a>
+                </td>
             </tr>
         }
     </tbody>

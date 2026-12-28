@@ -1,0 +1,29 @@
+@page
+@model Apex.Events.Pages.FoodBookingPages.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Food Booking";
+}
+
+<h1>Delete Food Booking</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Id</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.FoodBooking.FoodBookingId)</dd>
+        <dt class="col-sm-2">Client reference</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.FoodBooking.ClientReferenceId)</dd>
+        <dt class="col-sm-2">Number of guests</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.FoodBooking.NumberOfGuests)</dd>
+        <dt class="col-sm-2">Menu id</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.FoodBooking.MenuId)</dd>
+    </dl>
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="FoodBooking.FoodBookingId" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-page="./Index">Back to List</a>
+    </form>
+</div>
