@@ -93,6 +93,23 @@ public class MenuFoodItemsController : ControllerBase
         return NoContent();
     }
 
+    // DELETE: Delete a specific menu food item association by menu ID and food item ID from api/MenuFoodItem/5/3
+    // Copilot assisted with this to fix an error where the delete was not working correctly when trying to remove a specific food item from a menu.
+    [HttpDelete("{menuid:int}/{fooditemid:int}")]
+    public async Task<IActionResult> DeleteMenuFoodItem(int menuid, int fooditemid)
+    {
+        var menufooditem = await _context.MenuFoodItems.FindAsync(menuid, fooditemid);
+        if (menufooditem == null)
+        {
+            return NotFound();
+        }
+
+        _context.MenuFoodItems.Remove(menufooditem);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
     private bool MenuFoodItemExists(int? menuid)
     {
         return _context.MenuFoodItems.Any(e => e.MenuId == menuid);
