@@ -45,6 +45,32 @@ public class CateringService
         }
     }
 
+    // Get all food items from the API
+    public async Task<List<FoodItemDto>?> GetFoodItemsAsync()
+    {
+        try
+        {
+            return await _httpClient.GetFromJsonAsync<List<FoodItemDto>>("api/FoodItems");
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+    }
+
+    // Get a specific food item by ID from the API
+    public async Task<FoodItemDto?> GetFoodItemAsync(int foodItemId)
+    {
+        try
+        {
+            return await _httpClient.GetFromJsonAsync<FoodItemDto>($"api/FoodItems/{foodItemId}");
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+    }
+
     // Get all food bookings from the API
     public async Task<List<FoodBookingDto>?> GetFoodBookingsAsync()
     {
@@ -68,6 +94,52 @@ public class CateringService
         catch (HttpRequestException)
         {
             return null;
+        }
+    }
+
+    // Create a new food item by sending a POST request to the API
+    public async Task<FoodItemDto?> CreateFoodItemAsync(FoodItemDto foodItem)
+    {
+        try
+        {
+            var response = await _httpClient.PostAsJsonAsync("api/FoodItems", foodItem);
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+            return await response.Content.ReadFromJsonAsync<FoodItemDto>();
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+    }
+
+    // Update an existing food item by sending a PUT request to the API
+    public async Task<bool> UpdateFoodItemAsync(int foodItemId, FoodItemDto foodItem)
+    {
+        try
+        {
+            var response = await _httpClient.PutAsJsonAsync($"api/FoodItems/{foodItemId}", foodItem);
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+    }
+
+    // Delete a food item by sending a DELETE request to the API
+    public async Task<bool> DeleteFoodItemAsync(int foodItemId)
+    {
+        try
+        {
+            var response = await _httpClient.DeleteAsync($"api/FoodItems/{foodItemId}");
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
         }
     }
 
