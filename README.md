@@ -60,6 +60,7 @@ To connect the 3 DBs through Events razorpages
 	
 ## References
 
+- Github project provided by Barry Hebron. (copies found in Resources folder)
 - https://stackoverflow.com/questions/50003207/showing-data-from-a-list-to-a-razor-view - Fix displaying a list of data in Razor Pages (Menus)
 - https://www.aspsnippets.com/Articles/3175/Bind-Populate-DropDownList-in-ASPNet-Core-Razor-Pages/ - Create drop down menus
 - https://learn.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests
