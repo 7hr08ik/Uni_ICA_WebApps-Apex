@@ -45,6 +45,52 @@ public class CateringService
         }
     }
 
+    // Create a new menu by sending a POST request to the API
+    public async Task<MenuDto?> CreateMenuAsync(MenuDto menu)
+    {
+        try
+        {
+            var response = await _httpClient.PostAsJsonAsync("api/Menus", menu);
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+            return await response.Content.ReadFromJsonAsync<MenuDto>();
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+    }
+
+    // Update an existing menu by sending a PUT request to the API
+    public async Task<bool> UpdateMenuAsync(int menuId, MenuDto menu)
+    {
+        try
+        {
+            var response = await _httpClient.PutAsJsonAsync($"api/Menus/{menuId}", menu);
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+    }
+
+    // Delete a menu by sending a DELETE request to the API
+    public async Task<bool> DeleteMenuAsync(int menuId)
+    {
+        try
+        {
+            var response = await _httpClient.DeleteAsync($"api/Menus/{menuId}");
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+    }
+
     // Get all food items from the API
     public async Task<List<FoodItemDto>?> GetFoodItemsAsync()
     {

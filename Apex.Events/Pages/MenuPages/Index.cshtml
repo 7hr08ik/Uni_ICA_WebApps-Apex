@@ -9,6 +9,7 @@
 
 <p class="text-center">
     <a asp-page="/Index" class="btn btn-primary">Home</a>
+    <a asp-page="Create" class="btn btn-outline-secondary">Create New Menu</a>
 </p>
 
 @if (Model.CateringError != null)
@@ -22,6 +23,7 @@
             <th>Id</th>
             <th>Name</th>
             <th>Items</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -45,6 +47,10 @@
                             }
                         </ul>
                     }
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-menuid="@m.MenuId">Edit</a> |
+                    <a asp-page="./Delete" asp-route-menuid="@m.MenuId">Delete</a>
                 </td>
             </tr>
         }
